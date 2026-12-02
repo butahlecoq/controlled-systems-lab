@@ -1,0 +1,34 @@
+{
+  "schema": "csl.kalev-hull-reducer-provenance/1",
+  "report_id": "kalev-hull-reducer-20261202-v1",
+  "captured_at": "2026-12-02",
+  "source_repository": "https://github.com/butahlecoq/csl-sdk",
+  "source_commit": "9afd7ac5cc5c1c44d0d73eeff9fcf81b5df98e2b",
+  "source_branch": "perf/verified-predicates-and-membership",
+  "source_revision_status": "development branch; the measured commit is not claimed to be merged or released",
+  "build": {
+    "configuration": "Release",
+    "compiler": "GCC 16.2.1",
+    "cmake": "3.31.6",
+    "highs": "1.11.0",
+    "cpu": "AMD Ryzen 5 3550H, 4 cores / 8 threads",
+    "os": "Linux 7.2.8-9-omarchy x86_64",
+    "worker_threads": 1,
+    "highs_threads": 1
+  },
+  "matrix": {
+    "dimensions": [3, 4, 5, 6, 8],
+    "points_target": 96,
+    "master_seed": 20261129,
+    "orders": ["shuffled", "vertices-first", "vertices-last"],
+    "families": ["simplex", "cube", "crosspolytope", "sphere", "affine-slice", "ill-conditioned-simplex"],
+    "final_methods": ["legacy-shorikov", "legacy-goranov", "legacy-bulaev", "legacy-kalev"],
+    "final_repeats": 3,
+    "final_timeout_ms": 60000,
+    "integrated_methods": 14,
+    "integrated_repeats": 1,
+    "integrated_timeout_ms": 30000,
+    "epsilon": 1e-05
+  },
+  "interpretation": "Empirical completeness on the fixed 90-dataset matrix. The four legacy methods are approximate and do not produce exact deletion certificates. No formal exactness, scalability, or universal performance claim is made."
+}
