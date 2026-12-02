@@ -6,6 +6,8 @@
 #include <csl/synthesis/strategy_a/nominal_linear_exact_profile.hpp>
 #include <csl/synthesis/strategy_a/strategy.hpp>
 
+#include "../hull_reducer_selection.hpp"
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -84,9 +86,11 @@ struct StrategyFixture {
         auto convex = take(adapters::convex::make_highs_registration(), "HiGHS convex registration");
         auto converter = take(adapters::polyhedral::make_qhull_registration(lp), "Qhull registration");
         auto projection = geometry::polyhedral::make_projection_registration();
+        auto reducer = csl_reporting::select_hull_reducer();
         auto affine = geometry::make_affine_sum_registration({
-            selected(geometry::make_lp_hull_reducer_registration(), ""),
-            selected(lp, "csl.program-result.v1"), selected(converter, "csl.polyhedron.v")});
+            selected(std::move(reducer.registration), ""),
+            selected(lp, "csl.program-result.v1"), selected(converter, "csl.polyhedron.v")},
+            geometry::AffineSumOptions{std::nullopt, {}, reducer.uncertified});
         const registry::Method pm{projection.identity.id, projection.identity.version};
         const registry::Method am{affine.identity.id, affine.identity.version};
         const registry::Method cm{converter.identity.id, converter.identity.version};

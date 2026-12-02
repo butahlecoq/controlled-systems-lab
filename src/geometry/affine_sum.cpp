@@ -339,7 +339,8 @@ std::variant<FiniteSet, OperationOutcome> finite_vertices(
 }
 
 bool valid_reduction(const PointCloud &cloud, const HullReduction &reduction,
-                     NumericalPolicy policy, double &maximum_residual) {
+                     NumericalPolicy policy, bool allow_uncertified,
+                     double &maximum_residual) {
     if (reduction.status != ReductionStatus::complete)
         return false;
     const std::size_t count = cloud.points.size();
@@ -356,6 +357,8 @@ bool valid_reduction(const PointCloud &cloud, const HullReduction &reduction,
             return false;
         certificates[certificate.removed] = &certificate;
     }
+    if (allow_uncertified)
+        return true;
     for (std::size_t point = 0; point < count; ++point)
         if (!retained[point] && !certificates[point])
             return false;
@@ -913,7 +916,8 @@ class AffineSumWorkspace final : public SetOperatorWorkspace {
                         (checked.recursive ? checked.child_lp_invocations_total : 0);
                     reduction_usable =
                         checked.lp_calls == observed_membership_calls &&
-                        valid_reduction(cloud, checked, context.numerical, max_residual);
+                        valid_reduction(cloud, checked, context.numerical,
+                                        options_.allow_uncertified_reductions, max_residual);
                     if (reduction_usable) {
                         for (const auto &certificate : checked.removed) {
                             if (stopped(context))

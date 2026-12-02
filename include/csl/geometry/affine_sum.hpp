@@ -22,6 +22,11 @@ struct AffineSumOptions {
     std::optional<std::size_t> max_candidates;
     // Empty means unnamed output coordinates for affine images.
     std::vector<std::string> affine_output_labels;
+    // Experimental: admit an approximate reducer's retained subset even when
+    // non-retained generated candidates have no exact deletion certificates.
+    // Enable only for explicitly labelled experiments that compare the output
+    // set against a certified baseline.
+    bool allow_uncertified_reductions{false};
 };
 
 // Implements finite polyhedral affine images and Minkowski sums using selected
