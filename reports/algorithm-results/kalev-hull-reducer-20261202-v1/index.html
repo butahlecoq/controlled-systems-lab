@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalev hull reducer benchmark</title>
+<style>
+:root { color-scheme: light; --ink:#17212b; --muted:#52606d; --line:#d7dde5; --accent:#3274a1; --warn:#c53535; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f5f7fa; color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+header { border-bottom:3px solid var(--accent); padding-bottom:18px; margin-bottom:28px; }
+h1 { font-size:2.1rem; line-height:1.2; margin:0 0 8px; }
+h2 { font-size:1.35rem; margin:34px 0 10px; }
+h3 { font-size:1.05rem; margin:22px 0 8px; }
+p, li { max-width:78ch; }
+.eyebrow { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; font-weight:700; margin:0 0 8px; }
+.meta { display:flex; flex-wrap:wrap; gap:8px 20px; color:var(--muted); font-size:.9rem; margin-top:10px; }
+.meta code { color:var(--ink); }
+.note { border-left:4px solid var(--accent); background:#eef4f9; padding:12px 16px; margin:16px 0; }
+.warn { border-left:4px solid var(--warn); background:#fbf0f0; padding:12px 16px; margin:16px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0 22px; background:#fff; font-size:.9rem; }
+caption { caption-side:top; text-align:left; font-weight:700; padding:8px 10px; color:var(--ink); border:1px solid var(--line); border-bottom:0; background:#eef1f5; }
+th, td { border:1px solid var(--line); padding:7px 9px; text-align:right; vertical-align:top; }
+th:first-child, td:first-child { text-align:left; }
+thead th { background:#e7ecf2; }
+tbody tr:nth-child(even) { background:#fafbfc; }
+figure { margin:18px 0 24px; background:#fff; border:1px solid var(--line); padding:14px; }
+figure svg { width:100%; height:auto; display:block; }
+figcaption { color:var(--muted); font-size:.9rem; margin-top:8px; }
+code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+pre { overflow:auto; background:#17212b; color:#eef4f9; padding:14px; border-radius:6px; font-size:.82rem; }
+details { background:#fff; border:1px solid var(--line); padding:10px 14px; margin:12px 0; }
+summary { cursor:pointer; font-weight:600; }
+a { color:#1f5f8b; }
+ul { padding-left:1.3rem; }
+.small { font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Controlled Systems Lab · Geometry benchmark · kalev-hull-reducer-20261202-v1</p>
+<h1>Kalev hull reducer: fast approximate completion after Bulaev batch deletion</h1>
+<p>The final method, <code>legacy-kalev</code>, combines Bulaev's batch-deletion pass with a sequential Shorikov completion over the survivors. On the measured 90-dataset matrix it returned the exact unique extreme-coordinate set in every run while reducing median per-dataset time to 0.345 ms. This is an empirical benchmark result, not a formal exactness certificate.</p>
+<div class="meta">
+<span>Source commit <code>9afd7ac5cc5c1c44d0d73eeff9fcf81b5df98e2b</code></span>
+<span>Branch <code>perf/verified-predicates-and-membership</code></span>
+<span>Recorded 2026-12-02</span>
+<span>Report <code>kalev-hull-reducer-20261202-v1</code></span>
+</div>
+</header>
+
+<div class="note">
+<strong>Scope.</strong> The benchmark uses 90 deterministic finite-binary64 point clouds in dimensions 3, 4, 5, 6, and 8. The final matrix contains 90 datasets × 4 methods × 3 repetitions = 1,080 runs. Every dataset contains duplicate coordinates, and every run completed without a timeout, lost true vertex, extra retained point, or duplicate retained point for Kalev.
+</div>
+
+<h2>Result in brief</h2>
+<ul>
+<li><strong>Kalev:</strong> 90/90 minimal, zero lost vertices, zero extras, zero duplicates, median 0.345 ms per dataset.</li>
+<li><strong>Sequential Shorikov:</strong> 90/90 minimal, median 4.602 ms. Kalev is faster on 90/90 datasets; the median paired speedup is 11.5×, and the smallest paired speedup is 2.0×.</li>
+<li><strong>Goranov:</strong> 90/90 minimal, median 7.307 ms.</li>
+<li><strong>Native Bulaev:</strong> 50/90 minimal, 75 extra coordinates and one duplicate in total, median 0.519 ms. Its lower removal quality is the reason a completion pass is needed.</li>
+</ul>
+
+<h2>Final four-method comparison</h2>
+<p>All four methods are approximate legacy-school reducers without exact deletion certificates. “Minimal” means the retained coordinates equal the analytical ground-truth extreme-coordinate set. The timing columns are medians over per-dataset medians from three fresh repetitions.</p>
+<table><caption>Final three-repeat comparison of the four named legacy methods on 90 datasets</caption><thead><tr><th>Method</th><th>Minimal</th><th>Lost vertices</th><th>Extra points</th><th>Duplicates</th><th>Median dataset ms</th><th>Legacy calls</th><th>Legacy pivots</th><th>Batch removals</th></tr></thead><tbody><tr><td>legacy-bulaev</td><td>50/90</td><td>0</td><td>75</td><td>1</td><td>0.519</td><td>1,877</td><td>18,649</td><td>49,646</td></tr><tr><td>legacy-kalev</td><td>90/90</td><td>0</td><td>0</td><td>0</td><td>0.345</td><td>4,199</td><td>38,899</td><td>49,588</td></tr><tr><td>legacy-goranov</td><td>90/90</td><td>0</td><td>0</td><td>0</td><td>7.307</td><td>15,258</td><td>107,175</td><td>0</td></tr><tr><td>legacy-shorikov</td><td>90/90</td><td>0</td><td>0</td><td>0</td><td>4.602</td><td>9,144</td><td>61,051</td><td>0</td></tr></tbody></table>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Median per-dataset time for the four named legacy methods">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="180.0" y1="34" x2="180.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="180.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">0.3</text>
+<line x1="264.0" y1="34" x2="264.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="264.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">0.5</text>
+<line x1="378.0" y1="34" x2="378.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="378.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">1</text>
+<line x1="492.0" y1="34" x2="492.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="492.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">2</text>
+<line x1="642.7" y1="34" x2="642.7" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="642.7" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">5</text>
+<line x1="720.0" y1="34" x2="720.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="720.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">8</text>
+<rect x="180" y="38" width="90.3" height="24" fill="#d47720" fill-opacity="0.85" rx="3"/>
+<text x="168" y="55" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-bulaev</text>
+<text x="278.3" y="55" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">0.519 ms</text>
+<rect x="180" y="84" width="22.9" height="24" fill="#3274a1" fill-opacity="0.85" rx="3"/>
+<text x="168" y="101" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-kalev</text>
+<text x="210.9" y="101" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">0.345 ms</text>
+<rect x="180" y="130" width="449.1" height="24" fill="#52606d" fill-opacity="0.85" rx="3"/>
+<text x="168" y="147" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-shorikov</text>
+<text x="637.1" y="147" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">4.602 ms</text>
+<rect x="180" y="176" width="525.1" height="24" fill="#2d9c66" fill-opacity="0.85" rx="3"/>
+<text x="168" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-goranov</text>
+<text x="713.1" y="193" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">7.307 ms</text>
+<text x="450.0" y="286" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">Median per-dataset time, ms (logarithmic axis)</text>
+</svg>
+
+<figcaption>Median per-dataset time for the four named methods. The horizontal axis is logarithmic; the numbers beside the bars are the exact medians from the table.</figcaption>
+</figure>
+
+<h3>What the timing comparison supports</h3>
+<p>Kalev is faster than full sequential Shorikov by median and on every dataset in this matrix. The comparison does not establish application-scale performance, universal input-order robustness, or a worst-case complexity result. The datasets use <code>O(1)</code> coordinates and a single worker; the benchmark does not exercise scaled or near-boundary BTULSHOR failure regimes.</p>
+
+<h2>Minimal two-dimensional regression</h2>
+<p>The seven-point example from the Bulaev/Shorikov paper is a unit regression in the SDK. Native Bulaev retains P1=(2,2) together with the three true vertices, while <code>legacy-kalev</code> returns exactly P4=(3,1), P5=(1,3), and P6=(-1,0). The figure is an illustration of that saved/unit-test construction, not a replay of a measured benchmark run.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-label="Seven-point Bulaev and Kalev regression example">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g stroke="#d7dde5" stroke-width="1">
+<line x1="142.6" y1="488.0" x2="142.6" y2="56.0"/>
+<line x1="260.3" y1="488.0" x2="260.3" y2="56.0"/>
+<line x1="378.0" y1="488.0" x2="378.0" y2="56.0"/>
+<line x1="495.7" y1="488.0" x2="495.7" y2="56.0"/>
+<line x1="613.4" y1="488.0" x2="613.4" y2="56.0"/>
+<line x1="72.0" y1="409.5" x2="684.0" y2="409.5"/>
+<line x1="72.0" y1="311.3" x2="684.0" y2="311.3"/>
+<line x1="72.0" y1="213.1" x2="684.0" y2="213.1"/>
+<line x1="72.0" y1="114.9" x2="684.0" y2="114.9"/>
+</g>
+<line x1="72.0" y1="409.5" x2="684.0" y2="409.5" stroke="#52606d" stroke-width="1.4"/>
+<line x1="260.3" y1="488.0" x2="260.3" y2="56.0" stroke="#52606d" stroke-width="1.4"/>
+<polygon points="613.4,311.3 378.0,114.9 142.6,409.5 613.4,311.3" fill="#3274a1" fill-opacity="0.10" stroke="#3274a1" stroke-width="2"/>
+<circle cx="378.0" cy="311.3" r="5" fill="#2d9c66" stroke="#ffffff" stroke-width="1.5"/>
+<text x="387.0" y="302.3" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P0 (1, 1)</text>
+<circle cx="495.7" cy="213.1" r="7" fill="#c53535" stroke="#ffffff" stroke-width="1.5"/>
+<text x="504.7" y="204.1" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P1 (2, 2)</text>
+<circle cx="260.3" cy="262.2" r="5" fill="#2d9c66" stroke="#ffffff" stroke-width="1.5"/>
+<text x="269.3" y="253.2" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P2 (0, 1.5)</text>
+<circle cx="378.0" cy="360.4" r="5" fill="#2d9c66" stroke="#ffffff" stroke-width="1.5"/>
+<text x="387.0" y="351.4" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P3 (1, 0.5)</text>
+<circle cx="613.4" cy="311.3" r="7" fill="#3274a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="622.4" y="302.3" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P4 (3, 1)</text>
+<circle cx="378.0" cy="114.9" r="7" fill="#3274a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="387.0" y="105.9" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P5 (1, 3)</text>
+<circle cx="142.6" cy="409.5" r="7" fill="#3274a1" stroke="#ffffff" stroke-width="1.5"/>
+<text x="151.6" y="400.5" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P6 (-1, 0)</text>
+<text x="142.6" y="510" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">-1</text>
+<text x="260.3" y="510" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">0</text>
+<text x="378.0" y="510" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">1</text>
+<text x="495.7" y="510" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">2</text>
+<text x="613.4" y="510" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">3</text>
+<text x="60" y="413.5" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">0</text>
+<text x="60" y="315.3" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">1</text>
+<text x="60" y="217.1" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">2</text>
+<text x="60" y="118.9" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">3</text>
+<text x="378.0" y="542" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#17212b">Coordinate 1</text>
+<text x="20" y="272.0" text-anchor="middle" transform="rotate(-90 20 272.0)" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#17212b">Coordinate 2</text>
+<circle cx="454" cy="60" r="6" fill="#3274a1"/>
+<text x="468" y="64" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">Kalev vertices: P4, P5, P6</text>
+<circle cx="454" cy="82" r="6" fill="#c53535"/>
+<text x="468" y="86" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">P1 (2,2), retained by native Bulaev</text>
+<circle cx="454" cy="104" r="6" fill="#2d9c66"/>
+<text x="468" y="108" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">Interior points</text>
+</svg>
+
+<figcaption>Seven input points with original point IDs. Blue circles are the three true vertices returned by Kalev; the red circle is the non-vertex (2,2) that the batch pass retains; green circles are interior points. The shaded triangle is the exact convex hull of the three vertices.</figcaption>
+</figure>
+
+<details>
+<summary>Original point coordinates</summary>
+<table><caption>Seven-point Bulaev and Kalev regression coordinates</caption><thead><tr><th>Point</th><th>Coordinate 1</th><th>Coordinate 2</th><th>Role</th></tr></thead><tbody><tr><td>P0</td><td>1</td><td>1</td><td>Interior</td></tr><tr><td>P1</td><td>2</td><td>2</td><td>Native Bulaev leftover</td></tr><tr><td>P2</td><td>0</td><td>1.5</td><td>Interior</td></tr><tr><td>P3</td><td>1</td><td>0.5</td><td>Interior</td></tr><tr><td>P4</td><td>3</td><td>1</td><td>Kalev vertex</td></tr><tr><td>P5</td><td>1</td><td>3</td><td>Kalev vertex</td></tr><tr><td>P6</td><td>-1</td><td>0</td><td>Kalev vertex</td></tr></tbody></table>
+</details>
+
+<h2>Broader native matrix</h2>
+<p>The integrated one-repeat matrix compares 14 methods on quality and work accounting. The timings in this table come from separate three-repeat stable runs for the 11 registered methods and the three legacy methods; small cross-run differences should not be overinterpreted. Kalev is not part of this integrated matrix because the matrix was measured before the final Kalev completion pass was integrated.</p>
+<table><caption>Broader native matrix: quality comes from the one-repeat 14-method run; timing comes from separate three-repeat stable runs</caption><thead><tr><th>Method</th><th>Finished</th><th>Minimal</th><th>Median dataset ms</th><th>Mean retained</th><th>Mean extra</th><th>Mean duplicates</th><th>Certificates</th></tr></thead><tbody><tr><td>lp</td><td>0/90</td><td>0/90</td><td>25.865</td><td>91.1</td><td>59.3</td><td>6.9</td><td>valid</td></tr><tr><td>basis</td><td>79/90</td><td>10/90</td><td>0.975</td><td>85.6</td><td>51.1</td><td>9.7</td><td>valid</td></tr><tr><td>ordered</td><td>0/90</td><td>0/90</td><td>25.822</td><td>91.5</td><td>58.9</td><td>7.7</td><td>valid</td></tr><tr><td>a43</td><td>10/90</td><td>10/90</td><td>25.820</td><td>77.9</td><td>47.8</td><td>5.2</td><td>valid</td></tr><tr><td>a43-order</td><td>1/90</td><td>1/90</td><td>28.160</td><td>86.7</td><td>56.2</td><td>5.7</td><td>valid</td></tr><tr><td>a43-tie</td><td>0/90</td><td>1/90</td><td>28.472</td><td>86.2</td><td>55.9</td><td>5.4</td><td>valid</td></tr><tr><td>a44</td><td>53/90</td><td>53/90</td><td>17.691</td><td>41.8</td><td>15.3</td><td>1.6</td><td>valid</td></tr><tr><td>a44-paper</td><td>53/90</td><td>53/90</td><td>17.778</td><td>41.8</td><td>15.3</td><td>1.6</td><td>valid</td></tr><tr><td>grouped</td><td>27/90</td><td>27/90</td><td>43.016</td><td>64.9</td><td>36.8</td><td>3.2</td><td>valid</td></tr><tr><td>recursive</td><td>0/90</td><td>0/90</td><td>78.766</td><td>75.5</td><td>49.4</td><td>1.3</td><td>valid</td></tr><tr><td>btulshor</td><td>90/90</td><td>90/90</td><td>80.771</td><td>24.9</td><td>0.0</td><td>0.0</td><td>na</td></tr><tr><td>legacy-shorikov</td><td>90/90</td><td>90/90</td><td>6.067</td><td>24.9</td><td>0.0</td><td>0.0</td><td>na</td></tr><tr><td>legacy-goranov</td><td>90/90</td><td>90/90</td><td>8.962</td><td>24.9</td><td>0.0</td><td>0.0</td><td>na</td></tr><tr><td>legacy-bulaev</td><td>90/90</td><td>50/90</td><td>0.667</td><td>25.7</td><td>0.8</td><td>0.0</td><td>na</td></tr></tbody></table>
+<table><caption>Native work totals over the 90-dataset integrated matrix</caption><thead><tr><th>Method</th><th>HiGHS pivots</th><th>Phase-I pivots</th><th>BTULSHOR pivots</th><th>Legacy calls</th><th>Legacy pivots</th><th>Legacy batch removals</th></tr></thead><tbody><tr><td>lp</td><td>79,877</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>basis</td><td>14,314</td><td>1,062</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ordered</td><td>79,215</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>a43</td><td>82,183</td><td>1,062</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>a43-order</td><td>77,170</td><td>21,910</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>a43-tie</td><td>76,694</td><td>14,036</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>a44</td><td>89,840</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>a44-paper</td><td>89,840</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>grouped</td><td>117,932</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>recursive</td><td>215,208</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>btulshor</td><td>0</td><td>0</td><td>62,220</td><td>0</td><td>0</td><td>0</td></tr><tr><td>legacy-shorikov</td><td>0</td><td>0</td><td>0</td><td>9,144</td><td>61,051</td><td>0</td></tr><tr><td>legacy-goranov</td><td>0</td><td>0</td><td>0</td><td>15,258</td><td>107,175</td><td>0</td></tr><tr><td>legacy-bulaev</td><td>0</td><td>0</td><td>0</td><td>1,877</td><td>18,649</td><td>49,646</td></tr></tbody></table>
+<table><caption>Minimal outputs by dataset family in the integrated 14-method matrix</caption><thead><tr><th>Method</th><th>simplex</th><th>cube</th><th>crosspolytope</th><th>sphere</th><th>affine slice</th><th>ill conditioned simplex</th></tr></thead><tbody><tr><td>lp</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td></tr><tr><td>basis</td><td>5/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>5/15</td></tr><tr><td>ordered</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td></tr><tr><td>a43</td><td>5/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>5/15</td></tr><tr><td>a43-order</td><td>0/15</td><td>1/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td></tr><tr><td>a43-tie</td><td>0/15</td><td>1/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td></tr><tr><td>a44</td><td>15/15</td><td>8/15</td><td>15/15</td><td>0/15</td><td>9/15</td><td>6/15</td></tr><tr><td>a44-paper</td><td>15/15</td><td>8/15</td><td>15/15</td><td>0/15</td><td>9/15</td><td>6/15</td></tr><tr><td>grouped</td><td>5/15</td><td>4/15</td><td>15/15</td><td>0/15</td><td>3/15</td><td>0/15</td></tr><tr><td>recursive</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td><td>0/15</td></tr><tr><td>btulshor</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td></tr><tr><td>legacy-shorikov</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td></tr><tr><td>legacy-goranov</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td><td>15/15</td></tr><tr><td>legacy-bulaev</td><td>9/15</td><td>7/15</td><td>4/15</td><td>15/15</td><td>6/15</td><td>9/15</td></tr></tbody></table>
+
+<h2>Epsilon cleanup at 1e-5</h2>
+<p>The optional benchmark-only cleanup was measured on the same 14-method integrated matrix, before Kalev was added. It is a tolerance-expanded barycentric LP pass with independent long-double witness checks and an exact-equality fallback. Native reducer implementations are unchanged. The final Kalev matrix did not need cleanup because native Kalev was already minimal on all 90 datasets.</p>
+<table><caption>Final statuses of the 1,260 epsilon-cleanup runs</caption><thead><tr><th>Status</th><th>Runs</th></tr></thead><tbody><tr><td>complete</td><td>154</td></tr><tr><td>complete-epsilon</td><td>704</td></tr><tr><td>completed</td><td>320</td></tr><tr><td>incomplete-epsilon</td><td>82</td></tr></tbody></table>
+<p>All 1,260 epsilon runs produced the exact minimal extreme-coordinate set: zero missing vertices, extras, or duplicates. Cleanup made 44,580 tolerance-only deletions using 88,607 LP calls; the exact-equality fallback accounted for 581 calls, and 172 queries remained uncertain. Native Bulaev used cleanup in 40 runs, made 76 deletions, and left 3 uncertain queries.</p>
+<div class="warn">
+<strong>Tolerance is not a certificate.</strong> Epsilon cleanup can delete a genuine near-boundary vertex. The earlier sweep at <code>1e-2</code> lost true vertices in 19/60 near-singular rows, while <code>1e-7</code>, <code>1e-5</code>, and <code>1e-3</code> passed that sweep. The 1e-5 result is a comparison aid, not a correctness guarantee.
+</div>
+
+<h2>Rejected completion variants</h2>
+<ul>
+<li><strong>Repeated Bulaev batch pass over survivors:</strong> reached 90/90 minimal on the matrix but was slower in the integrated comparison (0.415 ms versus 0.345 ms median), so it was not retained.</li>
+<li><strong>Arbitrary seeded or warm-start bases:</strong> reduced pivot counts but lost true vertices (1,790 and 836 respectively), so the approximate stopping rule is not invariant to those bases.</li>
+<li><strong>Skipped-column-only completion:</strong> left extras in 2/9 smoke datasets, so it did not remove the observed leftovers reliably.</li>
+<li><strong>Exact-rational deletion certification for every proposed deletion:</strong> rejected many deletions that the approximate phase-I methods make; it was not integrated into the approximate reducers.</li>
+</ul>
+
+<h2>Method descriptions and fidelity</h2>
+<ul>
+<li><strong>Goranov</strong> follows the standalone MATLAB driver's normalized L-infinity pretender-set order from the bounding-box center, then runs the sequential Shorikov pass. A zero-width axis preserves input order.</li>
+<li><strong>Bulaev</strong> translates the older normalized <code>Simplex_Hull_mod.m</code> variant: a unit row, <code>sum(abs(tableau)) &lt; 1 + eps</code>, structural-basis columns moved to the front, and batch deletion. Pivot, call, dense-capacity, deadline, and no-forward-progress guards stop uncertain runs.</li>
+<li><strong>Kalev</strong> is a benchmark adaptation, not a source-faithful legacy method. It keeps Bulaev's batch-deletion logic as a fast first phase, then runs the sequential Shorikov reducer over the surviving indices. Both phases use incremental simplex-tableau pivots rather than rebuilding a dense LU solve after every pivot. Both phases share the same deadline, pivot budget, call budget, and counters.</li>
+<li><strong>Shorikov</strong> is the sequential baseline: archived Python/MATLAB phase-I redundancy removal with fixed <code>eps=1e-6</code>, maximum reduced-cost entering, minimum-ratio leaving, and one deletion at a time.</li>
+</ul>
+<p>The source-faithful Bulaev and Shorikov entries use LU with partial pivoting where MATLAB uses <code>B\M</code> and Python uses <code>np.linalg.inv(B) @ M</code>. That is mechanically equivalent but not bit-identical. Kalev's incremental tableau path is also not bit-identical to the LU entries. No MATLAB/Octave runtime was available, so source-audit numerical failures should be confirmed there before being described as definitive MATLAB bugs.</p>
+
+<h2>Evidence limits</h2>
+<ul>
+<li>The result is empirical on a fixed 90-dataset matrix. It is not a formal proof that Kalev is minimal for arbitrary finite-binary64 inputs.</li>
+<li>All observations use <code>O(1)</code> constructed coordinates, one worker, and one HiGHS thread. They do not cover scaled inputs, near-boundary vertices, application-scale clouds, or scalability.</li>
+<li>BTULSHOR's fixed absolute <code>1e-5</code> tolerance has a known scale and near-boundary limitation; the main matrix does not exercise that regime.</li>
+<li>The four legacy methods do not emit exact deletion certificates. Approximate deletions are intentionally outside the exact-certificate contract.</li>
+<li>No source-mapped limiter profile was collected. The timing values are descriptive; they support the Kalev-versus-Shorikov comparison on this matrix, not a universal performance ranking.</li>
+<li>The broader 14-method timings and the final four-method timings come from different three-repeat runs. Small cross-run differences are not treated as algorithmic effects.</li>
+</ul>
+
+<h2>Reproduction</h2>
+<p>Build the benchmark in the SDK checkout at the recorded source commit:</p>
+<pre>cmake -S . -B build/dev -DCSL_BUILD_HULL_REDUCER_BENCHMARK=ON
+cmake --build build/dev --target hull_reducer_benchmark</pre>
+<p>Final Kalev matrix:</p>
+<pre>build/dev/hull_reducer_benchmark \
+  --dimensions 3,4,5,6,8 \
+  --points 96 \
+  --repeats 3 \
+  --timeout-ms 60000 \
+  --families simplex,cube,crosspolytope,sphere,affine-slice,ill-conditioned-simplex \
+  --orders shuffled,vertices-first,vertices-last \
+  --algorithms legacy-shorikov,legacy-goranov,legacy-bulaev,legacy-kalev \
+  --output-dir build/kalev-final</pre>
+<p>Integrated 14-method matrix and epsilon cleanup:</p>
+<pre>build/dev/hull_reducer_benchmark \
+  --dimensions 3,4,5,6,8 --points 96 --repeats 1 --timeout-ms 30000 \
+  --families simplex,cube,crosspolytope,sphere,affine-slice,ill-conditioned-simplex \
+  --orders shuffled,vertices-first,vertices-last \
+  --algorithms lp,basis,ordered,a43,a43-order,a43-tie,a44,a44-paper,grouped,recursive,btulshor,legacy-shorikov,legacy-goranov,legacy-bulaev \
+  --output-dir build/integrated-native</pre>
+<p>Add <code>--epsilon-finish --epsilon 1e-5</code> for the epsilon matrix. The saved CSV files contain every per-dataset record.</p>
+
+<h2>Artifacts</h2>
+<ul>
+<li><a href="raw_results.csv">Final raw results</a> (1,080 rows)</li>
+<li><a href="summary.csv">Final summary</a> (360 dataset-method rows)</li>
+<li><a href="datasets.csv">Dataset registry</a> and <a href="datasets/">90 dataset CSV files</a></li>
+<li><a href="native/raw_results.csv">Integrated native raw results</a> and <a href="native/summary.csv">summary</a></li>
+<li><a href="epsilon/raw_results.csv">Epsilon raw results</a> and <a href="epsilon/summary.csv">summary</a></li>
+<li><a href="stable-native/summary.csv">Stable 11-method timing summary</a> and <a href="stable-legacy/summary.csv">stable legacy timing summary</a></li>
+<li><a href="provenance.json">Build and source provenance</a></li>
+<li><a href="source/">Source snapshot for the measured SDK commit</a></li>
+<li><a href="kalev-hull-reducer-20261202-v1.zip">Offline report bundle</a></li>
+</ul>
+
+<details>
+<summary>Publication status</summary>
+<p>This is a saved, versioned report bundle. Main-only Pages deployment and live URL/hash verification remain pending until the containing pull request is reviewed and merged. The source commit is on the SDK development branch <code>perf/verified-predicates-and-membership</code>; it is not claimed to be a released SDK revision.</p>
+</details>
+
+<h2>Validation</h2>
+<ul>
+<li>Final matrix: 1,080/1,080 runs completed; Kalev 90/90 minimal with zero lost vertices, extras, or duplicates.</li>
+<li>Integrated native matrix: 1,260/1,260 runs completed; no timeout, exception, lost true vertex, or invalid exact certificate.</li>
+<li>Epsilon matrix: 1,260/1,260 runs minimal against analytical ground truth; 82 runs retained an uncertain cleanup query and are labelled <code>incomplete-epsilon</code>.</li>
+<li>SDK unit test: five legacy-reducer cases and 49 assertions, including the seven-point Kalev regression.</li>
+<li>SDK CTest: 192/192 passed, including the installed public client; benchmark smoke covered 15 algorithms and 135 native plus 135 epsilon runs.</li>
+<li><code>clang-format</code>, Python compilation, and <code>git diff --check</code> passed for the measured source snapshot.</li>
+</ul>
+
+<p class="small">Report generated from saved CSV records by <code>render_saved.py</code>. The report makes no claim that the source branch is merged or released.</p>
+</main>
+</body>
+</html>

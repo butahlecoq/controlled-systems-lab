@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Median per-dataset time for the four named legacy methods">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="180.0" y1="34" x2="180.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="180.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">0.3</text>
+<line x1="264.0" y1="34" x2="264.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="264.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">0.5</text>
+<line x1="378.0" y1="34" x2="378.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="378.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">1</text>
+<line x1="492.0" y1="34" x2="492.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="492.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">2</text>
+<line x1="642.7" y1="34" x2="642.7" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="642.7" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">5</text>
+<line x1="720.0" y1="34" x2="720.0" y2="248" stroke="#e3e8ef" stroke-width="1"/>
+<text x="720.0" y="268" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#52606d">8</text>
+<rect x="180" y="38" width="90.3" height="24" fill="#d47720" fill-opacity="0.85" rx="3"/>
+<text x="168" y="55" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-bulaev</text>
+<text x="278.3" y="55" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">0.519 ms</text>
+<rect x="180" y="84" width="22.9" height="24" fill="#3274a1" fill-opacity="0.85" rx="3"/>
+<text x="168" y="101" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-kalev</text>
+<text x="210.9" y="101" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">0.345 ms</text>
+<rect x="180" y="130" width="449.1" height="24" fill="#52606d" fill-opacity="0.85" rx="3"/>
+<text x="168" y="147" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-shorikov</text>
+<text x="637.1" y="147" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">4.602 ms</text>
+<rect x="180" y="176" width="525.1" height="24" fill="#2d9c66" fill-opacity="0.85" rx="3"/>
+<text x="168" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">legacy-goranov</text>
+<text x="713.1" y="193" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">7.307 ms</text>
+<text x="450.0" y="286" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#17212b">Median per-dataset time, ms (logarithmic axis)</text>
+</svg>

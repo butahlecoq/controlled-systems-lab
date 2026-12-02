@@ -1,0 +1,9 @@
+build/dev/hull_reducer_benchmark \
+  --dimensions 3,4,5,6,8 \
+  --points 96 \
+  --repeats 3 \
+  --timeout-ms 60000 \
+  --families simplex,cube,crosspolytope,sphere,affine-slice,ill-conditioned-simplex \
+  --orders shuffled,vertices-first,vertices-last \
+  --algorithms legacy-shorikov,legacy-goranov,legacy-bulaev \
+  --output-dir /home/butahlecoq/.cache/hull-benchmark-legacy-native-r3

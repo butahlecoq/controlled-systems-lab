@@ -1886,6 +1886,15 @@
       "disposition": "publication-validation-or-frozen-route"
     },
     {
+      "source": "scripts/reports/stage_kalev_hull.py",
+      "signal_count": 5,
+      "asset_name_literals": [
+        "kalev-example-2d.svg",
+        "timing-comparison.svg"
+      ],
+      "disposition": "publication-validation-or-frozen-route"
+    },
+    {
       "source": "scripts/reports/stage_mpc03.py",
       "signal_count": 9,
       "asset_name_literals": [
@@ -3965,6 +3974,17 @@
         "terminal-membership-regression.svg"
       ],
       "index_sha256": "5d638e285fd10398cf2c55e0ff1e96d9437338d0c3ce2949f8916397c6b2dcef",
+      "disposition": "deferred: original frozen route-level readability review remains; companion availability is listed separately",
+      "follow_up_issue": 669
+    },
+    {
+      "route": "kalev-hull-reducer-20261202-v1",
+      "source_bundle": "kalev-hull-reducer-20261202-v1",
+      "assets": [
+        "kalev-example-2d.svg",
+        "timing-comparison.svg"
+      ],
+      "index_sha256": "79067b9018af73864e0ce735ae0ecd1d094e279259eadc7455f9e3b2fe20efdc",
       "disposition": "deferred: original frozen route-level readability review remains; companion availability is listed separately",
       "follow_up_issue": 669
     },

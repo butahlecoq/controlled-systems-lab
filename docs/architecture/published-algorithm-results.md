@@ -470,6 +470,46 @@ claim. The bundle retains the raw checker status/budget, 250-point fixture
 plot, source/build identity, and offline-staging inputs. Pages publication and
 live URL/hash verification remain pending; issue #94 remains open.
 
+## Kalev approximate hull-reducer report
+
+The saved [Kalev hull-reducer bundle](../../reports/algorithm-results/kalev-hull-reducer-20261202-v1/)
+uses SDK source commit `9afd7ac5cc5c1c44d0d73eeff9fcf81b5df98e2b` on the
+development branch `perf/verified-predicates-and-membership`; the report does
+not claim that this commit is merged or released. The final matrix contains 90
+deterministic finite-binary64 clouds in dimensions 3, 4, 5, 6 and 8, each
+measured with `legacy-bulaev`, `legacy-kalev`, `legacy-goranov` and sequential
+`legacy-shorikov` for three repetitions: 1,080 runs. Every run completed.
+`legacy-kalev` returned the exact analytical extreme-coordinate set on 90/90
+datasets with no lost vertex, extra point or duplicate. Its median per-dataset
+time was 0.345 ms, versus 4.602 ms for sequential Shorikov, 7.307 ms for Goranov
+and 0.519 ms for native Bulaev. Kalev was faster than Shorikov on 90/90
+datasets; the median paired speedup was 11.5x and the smallest was 2.0x. Native
+Bulaev was minimal on 50/90 datasets and retained 75 extras plus one duplicate,
+which motivates the completion pass.
+
+`legacy-kalev` keeps Bulaev's normalized batch deletion as a first phase and
+runs the sequential Shorikov reducer over its survivors, using incremental
+simplex-tableau pivots in both phases. It is a benchmark adaptation, not a
+source-faithful legacy method. All four named methods are approximate and emit
+no exact deletion certificates. The saved seven-point Bulaev/Shorikov
+regression is also shown as a minimal 2D illustration: native Bulaev retains
+`(2,2)` together with the true vertices, while Kalev returns exactly `(3,1)`,
+`(1,3)` and `(-1,0)`.
+
+A broader integrated 14-method one-repeat matrix supplies quality and work
+accounting, and separate three-repeat runs supply the stable timings for the
+registered and legacy methods. The optional `1e-5` epsilon cleanup made 44,580
+tolerance-only deletions over 1,260 runs; all runs were minimal against
+analytical ground truth, but 82 retained an uncertain cleanup query. Tolerance
+cleanup is not a certificate and can delete a genuine near-boundary vertex; the
+earlier `1e-2` sweep lost true vertices in 19/60 near-singular rows. The bundle
+retains raw CSV records, per-dataset inputs, the renderer, build provenance, a
+source snapshot, two SVG figures and an offline ZIP. Its observations use
+`O(1)` coordinates, one worker and one HiGHS thread; they establish no formal
+Kalev exactness, application-scale performance, scalability or universal
+input-order claim. Main-only Pages deployment and live URL/hash verification
+remain pending.
+
 ## EXP-02 paired synthesis profile slice
 
 The [paired T-S02/T-S03 report](../../reports/algorithm-results/exp02-paired-profiles-20261027-r1/)
