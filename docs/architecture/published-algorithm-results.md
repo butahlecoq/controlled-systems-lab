@@ -507,8 +507,10 @@ retains raw CSV records, per-dataset inputs, the renderer, build provenance, a
 source snapshot, two SVG figures and an offline ZIP. Its observations use
 `O(1)` coordinates, one worker and one HiGHS thread; they establish no formal
 Kalev exactness, application-scale performance, scalability or universal
-input-order claim. Main-only Pages deployment and live URL/hash verification
-remain pending.
+input-order claim. Main-only Pages publication is live at the [deployed
+report](https://butahlecoq.github.io/controlled-systems-lab/kalev-hull-reducer-20261202-v1/index.html);
+after deployment its page, manifest, checksums, provenance and offline ZIP
+matched the saved bundle byte for byte.
 
 ## EXP-02 paired synthesis profile slice
 
