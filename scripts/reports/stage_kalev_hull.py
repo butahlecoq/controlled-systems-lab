@@ -25,7 +25,6 @@ REQUIRED = {
     "raw_results.csv",
     "summary.csv",
     "datasets.csv",
-    "report.md",
     "provenance.json",
     "offline_check.py",
     "render_saved.py",
