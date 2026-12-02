@@ -325,6 +325,16 @@ FAMILIES = {
         "repetitions per side. The observed transfer-cost ranges overlap, so the report keeps "
         "its performance interpretation inconclusive.",
     ),
+    "kalev-hull-reducer": Family(
+        r"kalev-hull-reducer-\d{8}-v\d+",
+        "geometry",
+        "Approximate legacy hull reduction",
+        "Compares approximate legacy hull reducers on 90 small finite-binary64 point clouds in "
+        "three to eight dimensions. The adaptation of Bulaev followed by sequential Shorikov "
+        "returned no lost vertices, extras or duplicates on this matrix, but it is a benchmark "
+        "method without exact deletion certificates, and the timings are descriptive single-host "
+        "observations rather than an exactness or scaling claim.",
+    ),
     "geo02": Family(
         r"geo02-\d{8}T\d{6}Z-[0-9a-f]{12,64}",
         "geometry",
