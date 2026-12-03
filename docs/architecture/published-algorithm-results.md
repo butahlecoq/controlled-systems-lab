@@ -57,7 +57,11 @@ Per-coordinate range normalization was also measured. It helps the 16-state and
 Slide 33 clouds, so it is not enabled unconditionally. The recommended
 modification is exact duplicate canonicalization, with normalization as an
 optional fallback or explicit preconditioner. The follow-up retains the same
-approximate, single-host evidence limits as milestone 1.
+approximate, single-host evidence limits as milestone 1. It is live at the
+[deployed follow-up
+page](https://butahlecoq.github.io/controlled-systems-lab/kalev-reachability-canonicalized-20261204-v1/index.html);
+after deployment its HTML, manifest, checksums, summary, provenance, two SVG
+figures and offline ZIP matched the saved bundle byte for byte.
 
 ## Native terminal-cost correction
 
