@@ -1,0 +1,6 @@
+method,v1_affine_ms,v2_affine_ms,terminal_vertices,terminal_volume
+lp,1497.3,1574.6,16384,40808.165575
+legacy-sequential,1836.5,2026.0,756,40808.165575
+legacy-goranov,2973.4,3022.5,756,40808.165575
+legacy-bulaev,1193.4,1318.2,756,40808.165575
+legacy-kalev,521.1,553.1,756,40808.165575

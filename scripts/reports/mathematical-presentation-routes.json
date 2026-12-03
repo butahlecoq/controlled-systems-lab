@@ -128,6 +128,11 @@
       "owner": "scripts/reports/stage_kalev_reachability.py"
     },
     {
+      "route": "kalev-reachability-canonicalized-20261204-v1/index.html",
+      "disposition": "maintained",
+      "owner": "scripts/reports/stage_kalev_reachability_v2.py"
+    },
+    {
       "route": "closed-loop-history-functional/native-parallelotope-d6fc-v1/index.html",
       "disposition": "frozen",
       "owner": "scripts/reports/native_parallelotope_functional.py",

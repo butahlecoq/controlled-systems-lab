@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalev reachability follow-up: canonicalization resolves the 16-state case</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;color:#1f2328;background:#f6f8fa;margin:0}
+main{max-width:1120px;margin:0 auto;padding:2rem 1.25rem 4rem}
+header{background:#0b3d2e;color:#fff;padding:1.6rem 1.25rem;border-radius:10px}
+header .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;opacity:.8;margin:0 0 .4rem}
+header h1{margin:0;font-size:1.9rem;line-height:1.15} header p{margin:.7rem 0 0;max-width:92ch}
+.milestone{display:inline-block;background:#2da44e;color:#fff;padding:.25rem .6rem;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.05em}
+section{background:#fff;border:1px solid #d0d7de;border-radius:10px;padding:1.2rem 1.4rem;margin-top:1.2rem}
+h2{margin:.1rem 0 .7rem;font-size:1.3rem} p{max-width:95ch}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.9rem}
+caption{text-align:left;font-weight:600;padding:.3rem 0;color:#57606a}
+th,td{border:1px solid #d0d7de;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa} td:not(:first-child){font-variant-numeric:tabular-nums}
+figure{margin:1rem 0} img{max-width:100%;height:auto;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+code{background:#f6f8fa;border:1px solid #d0d7de;border-radius:4px;padding:.05rem .3rem;font-size:.88em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}
+.metric{border:1px solid #d0d7de;border-radius:8px;padding:.8rem} .metric b{display:block;font-size:1.45rem;color:#0b3d2e}
+.limits{border-left:4px solid #d29922;background:#fff8c5;padding:.8rem 1rem;border-radius:4px}
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">CSL algorithm reports · milestone 1 follow-up</p>
+<span class="milestone">Milestone 1 · v2</span>
+<h1>Canonicalization resolves the 16-state case</h1>
+<p>The 16-state flexible-pitch witness set was not blocked by dimension. Its 778 rows contain 16 exact duplicate boundary points, and those duplicates make the legacy simplex cycle on degenerate basis columns. Removing duplicates is mathematically exact, resolves the 16-state case, and substantially accelerates the 3-state Slide 33 systems. Coordinate normalization was also measured; it helps some cases and hurts others, so it is not enabled unconditionally.</p>
+</header>
+
+<section>
+<h2>Headline</h2>
+<div class="grid">
+<div class="metric"><b>762</b>unique 16-state witnesses; all 762 are extreme</div>
+<div class="metric"><b>0.67 s</b>16-state Kalev after dedup (vs no completion with 10M pivots)</div>
+<div class="metric"><b>0.083 ms</b>Slide 33 literal-eight Kalev after dedup (was 1.12 ms)</div>
+<div class="metric"><b>6%</b>Buryatia 4D dedup overhead with the same 756-vertex hull</div>
+</div>
+<p>This is a follow-up to the <a href="../kalev-reachability-milestone-1-20261203-v1/index.html">live milestone 1 report</a>. All v1 measurements remain valid for their recorded inputs; v2 records the canonicalized rerun.</p>
+</section>
+
+<section>
+<h2>16-state resolution</h2>
+<p>The raw 778-point set stops at the 100,000-pivot budget in 1.25 s, at 10,000,000 pivots in 113.6 s, and still at 602 simplex calls after 60 s with no pivot limit. The run is cycling, not progressing. After exact duplicate removal (762 unique points) the same reducer completes.</p>
+<table><caption>16-state projection witnesses at stage 40</caption><thead><tr><th>Variant</th><th>Points</th><th>Unique</th><th>Sequential ms</th><th>Bulaev ms</th><th>Kalev ms</th><th>Retained</th><th>Status</th></tr></thead><tbody><tr><td>raw</td><td>778</td><td>762</td><td></td><td></td><td></td><td></td><td>pivot budget exhausted / deadline</td></tr><tr><td>raw+range</td><td>778</td><td>762</td><td>3608.1</td><td>3906.9</td><td>473.9</td><td>762</td><td>complete</td></tr><tr><td>dedup</td><td>762</td><td>762</td><td>5167.1</td><td>5574.9</td><td>670.8</td><td>762</td><td>complete</td></tr><tr><td>dedup+range</td><td>762</td><td>762</td><td>3366.1</td><td>3801.1</td><td>476.1</td><td>762</td><td>complete</td></tr><tr><td>dedup+1e-12 perturbation</td><td>778</td><td>762</td><td></td><td></td><td>676.1</td><td>762</td><td>complete</td></tr></tbody></table>
+<figure><img src="16d-resolution.svg" alt="16-state witness reduction after canonicalization"></figure>
+<p>Range normalization alone also breaks the cycle (778 points, Kalev 0.47 s); a 1e-12 perturbation of the duplicates does the same (Kalev 0.68 s). The failure is exact degeneracy, not exponential 16-D growth.</p>
+</section>
+
+<section>
+<h2>Finite-vertex systems</h2>
+<p>Slide 33 repeats the same boundary point many times. Canonicalization cuts the stage-8 cloud from 2,048 rows to 64 unique points and reduces Kalev from 1.12 ms to 0.083 ms while retaining the same 12 vertices. Slide 50 has no duplicates, so its v1 timings are unchanged.</p>
+<table><caption>Representative finite-vertex stages before and after dedup</caption><thead><tr><th>Dataset</th><th>Stage</th><th>Raw points</th><th>Unique</th><th>v1 Kalev ms</th><th>v2 Kalev ms</th><th>Vertices</th></tr></thead><tbody><tr><td>slide33-illustrated</td><td>7</td><td>1024</td><td>56</td><td>0.5355</td><td>0.2053</td><td>12</td></tr><tr><td>slide33-literal</td><td>8</td><td>2048</td><td>64</td><td>1.1228</td><td>0.0831</td><td>12</td></tr><tr><td>slide50-illustrated</td><td>5</td><td>8192</td><td>8192</td><td>17.8826</td><td>17.8826</td><td>158</td></tr><tr><td>slide50-literal</td><td>6</td><td>32768</td><td>32768</td><td>60.4701</td><td>60.4701</td><td>212</td></tr></tbody></table>
+<figure><img src="dedup-impact.svg" alt="Kalev time before and after duplicate canonicalization"></figure>
+</section>
+
+<section>
+<h2>Buryatia 4-D overhead</h2>
+<p>Buryatia generated clouds have no useful duplicate reduction, so the hash-based canonicalization adds a small fixed scan cost. The hull and volume are unchanged.</p>
+<table><caption>Buryatia 4-D before and after canonicalization</caption><thead><tr><th>Reducer</th><th>v1 affine ms</th><th>v2 affine ms</th><th>Vertices</th><th>Volume</th></tr></thead><tbody><tr><td>lp</td><td>1497.3</td><td>1574.6</td><td>16384</td><td>40808.165575</td></tr><tr><td>legacy-sequential</td><td>1836.5</td><td>2026.0</td><td>756</td><td>40808.165575</td></tr><tr><td>legacy-goranov</td><td>2973.4</td><td>3022.5</td><td>756</td><td>40808.165575</td></tr><tr><td>legacy-bulaev</td><td>1193.4</td><td>1318.2</td><td>756</td><td>40808.165575</td></tr><tr><td>legacy-kalev</td><td>521.1</td><td>553.1</td><td>756</td><td>40808.165575</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>Normalization study</h2>
+<p>Per-coordinate min-max normalization is an invertible affine map, so vertex membership is preserved. Its timing impact is mixed: it helps 16-D and slightly helps 12-D, but hurts 8-D and the deduplicated Slide 33. It should not be enabled unconditionally.</p>
+<table><caption>Dedup versus dedup plus per-coordinate range normalization</caption><thead><tr><th>Dataset</th><th>Stage</th><th>Variant</th><th>Points</th><th>Kalev ms</th></tr></thead><tbody><tr><td>16d-witnesses</td><td>40</td><td>dedup</td><td>762</td><td>670.8</td></tr><tr><td>16d-witnesses</td><td>40</td><td>dedup+range</td><td>762</td><td>476.1</td></tr><tr><td>16d-witnesses</td><td>40</td><td>raw+range</td><td>778</td><td>473.9</td></tr><tr><td>8d-witnesses</td><td>40</td><td>dedup</td><td>368</td><td>44.8</td></tr><tr><td>8d-witnesses</td><td>40</td><td>dedup+range</td><td>368</td><td>67.9</td></tr><tr><td>12d-witnesses</td><td>40</td><td>dedup</td><td>578</td><td>211.6</td></tr><tr><td>12d-witnesses</td><td>40</td><td>dedup+range</td><td>578</td><td>190.1</td></tr><tr><td>slide33-literal</td><td>8</td><td>dedup</td><td>64</td><td>0.0831</td></tr><tr><td>slide33-literal</td><td>8</td><td>dedup+range</td><td>64</td><td>0.2489</td></tr><tr><td>slide50-literal</td><td>6</td><td>dedup</td><td>32768</td><td>60.4701</td></tr><tr><td>slide50-literal</td><td>6</td><td>dedup+range</td><td>32768</td><td>62.9691</td></tr></tbody></table>
+<p>Recommendation: always canonicalize exact duplicates; keep normalization as an optional fallback or an explicitly selected preconditioner, not a default for every input.</p>
+</section>
+
+<section class="limits">
+<h2>Evidence limits</h2>
+<p>Kalev remains approximate and emits no exact deletion certificates. Canonicalization is exact for exact duplicate points but uses binary64 equality; near-duplicates are not merged. The measured vertex-set equality is empirical on the saved clouds. The 16-state run and normalization study are single-host descriptive timings. The 2-D systems remain out of scope. The v1 live report remains the reference for its original, unc­anonicalized inputs.</p>
+</section>
+
+<section>
+<h2>Reproduction</h2>
+<p>The adapter canonicalizes exact duplicates before calling the source-faithful legacy reducer and maps retained unique indices back to the caller's original identities. Rebuild with <code>-DCSL_BUILD_BURYATIA_REPORT=ON -DCSL_ENABLE_HIGHS=ON -DCSL_ENABLE_QHULL=ON</code>; the high-dimensional rows use <code>input/reduce_csv.cpp</code> over the saved repository CSVs. Raw inputs and the experiment source snapshot are retained in <code>input/</code> and <code>source/</code>.</p>
+<p><a href="kalev-reachability-canonicalized-20261204-v1.zip">Download the offline ZIP</a> · <a href="manifest.json">Manifest</a> · <a href="SHA256SUMS">SHA256SUMS</a></p>
+</section>
+</main></body></html>

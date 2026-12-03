@@ -1,0 +1,6 @@
+variant,points,unique_points,sequential_ms,bulaev_ms,kalev_ms,retained_vertices,status
+raw,778,762,,,,,pivot budget exhausted / deadline
+raw+range,778,762,3608.1,3906.9,473.9,762,complete
+dedup,762,762,5167.1,5574.9,670.8,762,complete
+dedup+range,762,762,3366.1,3801.1,476.1,762,complete
+dedup+1e-12 perturbation,778,762,,,676.1,762,complete
