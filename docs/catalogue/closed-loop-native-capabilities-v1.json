@@ -96,8 +96,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "a1c08819826f87f834bd986780c420e5c4ac7ca867c40c931b0e7b489f0cdf58",
-      "graph_id": "closed-loop/syn-nl-lv-01/native-exact-polytope-backward-graph/1/cfg-a1c08819826f87f8",
+      "graph_fingerprint": "144c3324444e185403ed4bc151d981e067e72ce9c6aa3e6c1a42eff8d97b00c8",
+      "graph_id": "closed-loop/syn-nl-lv-01/native-exact-polytope-backward-graph/1/cfg-144c3324444e1854",
       "model_id": "syn-nl-lv-01/ode/1",
       "objective_id": "syn-nl-lv-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -184,7 +184,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -325,8 +325,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "0776ca2b589416ba5518d1860f80d67139e7947a8ecb535f3bd8332c366333fc",
-      "graph_id": "closed-loop/syn-nl-lv-01/native-box-mpc/1/cfg-0776ca2b589416ba",
+      "graph_fingerprint": "8a21414e6cb61ff3e4c8bd6b02bb42373f42fd5f72c45cda4a9f44ea1a1f68cb",
+      "graph_id": "closed-loop/syn-nl-lv-01/native-box-mpc/1/cfg-8a21414e6cb61ff3",
       "model_id": "syn-nl-lv-01/ode/1",
       "objective_id": "syn-nl-lv-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -426,7 +426,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -575,8 +575,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "ca864c57e9e063d23ad07d909d0461f2796df3cbed27f6d8508084132b96a1e6",
-      "graph_id": "closed-loop/syn-nl-lv-01/native-zonotope-mpc/1/cfg-ca864c57e9e063d2",
+      "graph_fingerprint": "6f2d4a6c98bce953fa388b18f3944c91dff5776c2d79021a90ab6b9336c81812",
+      "graph_id": "closed-loop/syn-nl-lv-01/native-zonotope-mpc/1/cfg-6f2d4a6c98bce953",
       "model_id": "syn-nl-lv-01/ode/1",
       "objective_id": "syn-nl-lv-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -676,7 +676,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -825,8 +825,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "554498475be607c82b71c59c57752adab9d291de6b01012a33498a4b99807a83",
-      "graph_id": "closed-loop/syn-nl-lv-01/native-parallelotope-mpc/1/cfg-554498475be607c8",
+      "graph_fingerprint": "8f3c3120dc5e6bab424775b73e6bf8e12acf673e51a0ba0368b0dcea2385e4a7",
+      "graph_id": "closed-loop/syn-nl-lv-01/native-parallelotope-mpc/1/cfg-8f3c3120dc5e6bab",
       "model_id": "syn-nl-lv-01/ode/1",
       "objective_id": "syn-nl-lv-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -926,7 +926,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -1075,8 +1075,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "92aae67c1189a943d010b789ba1767f0b4b5b26172f30b32ca0b114e51c75c28",
-      "graph_id": "closed-loop/syn-nl-lv-01/native-ellipsoid-mpc/1/cfg-92aae67c1189a943",
+      "graph_fingerprint": "16a720c410bc27a30631a160ea3fbb28456690877a5f63dbf8b8e15edd2e4d38",
+      "graph_id": "closed-loop/syn-nl-lv-01/native-ellipsoid-mpc/1/cfg-16a720c410bc27a3",
       "model_id": "syn-nl-lv-01/ode/1",
       "objective_id": "syn-nl-lv-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -1176,7 +1176,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -2281,8 +2281,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "479cd0acfe63377c375f932eb25f393c0c780e88dc9cca86c26e8f8500f41a21",
-      "graph_id": "closed-loop/earth-orbit/native-exact-polytope-backward-graph/1/cfg-479cd0acfe63377c",
+      "graph_fingerprint": "e2fd096832e7c9f90b7c335a450e3209f94f50ba20696e50c6b8e90c77ff8144",
+      "graph_id": "closed-loop/earth-orbit/native-exact-polytope-backward-graph/1/cfg-e2fd096832e7c9f9",
       "model_id": "env717-earth-orbit/two-body-force-ode/continuous/1",
       "objective_id": "env717-earth-orbit/source-cost-continuous/1",
       "operation_roles": {
@@ -2369,7 +2369,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -2510,8 +2510,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "6b993b55616a5ab43c608e6df8fef9c376568745bc8f7a898e6c28bd0b13ca3f",
-      "graph_id": "closed-loop/earth-orbit/native-box-mpc/1/cfg-6b993b55616a5ab4",
+      "graph_fingerprint": "37fa95acfaa7fe27806cf44a25b05ace5d91854dae2ea0e63c516fe1580aa930",
+      "graph_id": "closed-loop/earth-orbit/native-box-mpc/1/cfg-37fa95acfaa7fe27",
       "model_id": "env717-earth-orbit/two-body-force-ode/continuous/1",
       "objective_id": "env717-earth-orbit/source-cost-continuous/1",
       "operation_roles": {
@@ -2611,7 +2611,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -2760,8 +2760,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "38655bb2eead6aa39b2b97d0aa3e84a538013d51678744fd3e9009c17979b495",
-      "graph_id": "closed-loop/earth-orbit/native-zonotope-mpc/1/cfg-38655bb2eead6aa3",
+      "graph_fingerprint": "dec2c9d5ab00ba545678d608dc3d282ce0b5fd005d2dd0f614356c462b7313d8",
+      "graph_id": "closed-loop/earth-orbit/native-zonotope-mpc/1/cfg-dec2c9d5ab00ba54",
       "model_id": "env717-earth-orbit/two-body-force-ode/continuous/1",
       "objective_id": "env717-earth-orbit/source-cost-continuous/1",
       "operation_roles": {
@@ -2861,7 +2861,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -3010,8 +3010,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "0e95f3cbcaed6d0ee1d2408f32a7eb9e97106b467e57d863f83d8d59fa28f091",
-      "graph_id": "closed-loop/earth-orbit/native-parallelotope-mpc/1/cfg-0e95f3cbcaed6d0e",
+      "graph_fingerprint": "3e6bbe36987ad833cfbc2198dfde6ead6c285af40b7897d53bfef729036493dc",
+      "graph_id": "closed-loop/earth-orbit/native-parallelotope-mpc/1/cfg-3e6bbe36987ad833",
       "model_id": "env717-earth-orbit/two-body-force-ode/continuous/1",
       "objective_id": "env717-earth-orbit/source-cost-continuous/1",
       "operation_roles": {
@@ -3111,7 +3111,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -3260,8 +3260,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "84b84cc0827fde95786284da2dd0dc85967f5fcaf5785a964d8921bd530b6637",
-      "graph_id": "closed-loop/earth-orbit/native-ellipsoid-mpc/1/cfg-84b84cc0827fde95",
+      "graph_fingerprint": "9168594ca607416e31810607b50071877b3af3b2f6971f78860995a96c6db0ee",
+      "graph_id": "closed-loop/earth-orbit/native-ellipsoid-mpc/1/cfg-9168594ca607416e",
       "model_id": "env717-earth-orbit/two-body-force-ode/continuous/1",
       "objective_id": "env717-earth-orbit/source-cost-continuous/1",
       "operation_roles": {
@@ -3361,7 +3361,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -4466,8 +4466,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "8f03419d4e510c546d65ce3ba81cbb71cbd28439f4cf471c75c754157036cde2",
-      "graph_id": "closed-loop/syn-nl-fuel-01/native-exact-polytope-backward-graph/1/cfg-8f03419d4e510c54",
+      "graph_fingerprint": "2f955767400f54d0323dca12e4ab6f9707e2abc94900ff91ead6215809607500",
+      "graph_id": "closed-loop/syn-nl-fuel-01/native-exact-polytope-backward-graph/1/cfg-2f955767400f54d0",
       "model_id": "syn-nl-fuel-01/ode/1",
       "objective_id": "syn-nl-fuel-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -4554,7 +4554,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -4695,8 +4695,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "ea206e20c67b444873c9b5f0c869db372db3aa65476c4f205d0bb84dfab0ffdf",
-      "graph_id": "closed-loop/syn-nl-fuel-01/native-box-mpc/1/cfg-ea206e20c67b4448",
+      "graph_fingerprint": "6a8ad78407252bbc79736ef7b6ca8130f1ac520b9da269dcd74e4e1c16de6edf",
+      "graph_id": "closed-loop/syn-nl-fuel-01/native-box-mpc/1/cfg-6a8ad78407252bbc",
       "model_id": "syn-nl-fuel-01/ode/1",
       "objective_id": "syn-nl-fuel-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -4796,7 +4796,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -4945,8 +4945,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "fac3cf0817fd20b6c275766b1f9b7654f8d18629bf1a0d3db428396a22a6d7e6",
-      "graph_id": "closed-loop/syn-nl-fuel-01/native-zonotope-mpc/1/cfg-fac3cf0817fd20b6",
+      "graph_fingerprint": "21fd747df54fd9772f2cba87bad92ddc996ce17286abafa8faaf2468f235217c",
+      "graph_id": "closed-loop/syn-nl-fuel-01/native-zonotope-mpc/1/cfg-21fd747df54fd977",
       "model_id": "syn-nl-fuel-01/ode/1",
       "objective_id": "syn-nl-fuel-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -5046,7 +5046,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -5195,8 +5195,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "5b1b972c80eeacf367d1996e891e2f4a351e24d43f7484497c08f851e5fb3312",
-      "graph_id": "closed-loop/syn-nl-fuel-01/native-parallelotope-mpc/1/cfg-5b1b972c80eeacf3",
+      "graph_fingerprint": "c2994e9f58516956df807523b2faa8aefb38a36ab5b5310adf1ad5f4c531b7ae",
+      "graph_id": "closed-loop/syn-nl-fuel-01/native-parallelotope-mpc/1/cfg-c2994e9f58516956",
       "model_id": "syn-nl-fuel-01/ode/1",
       "objective_id": "syn-nl-fuel-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -5296,7 +5296,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
@@ -5445,8 +5445,8 @@
         ],
         "version": "1"
       },
-      "graph_fingerprint": "70e486ba3385d3b9bca91b07da28bd6f9a1b0a8280ecb55b85681e18ffb0f130",
-      "graph_id": "closed-loop/syn-nl-fuel-01/native-ellipsoid-mpc/1/cfg-70e486ba3385d3b9",
+      "graph_fingerprint": "d06486d3f906e6a963d3a287fbffb8310ff5cae4991aea87277df98dd3dad34c",
+      "graph_id": "closed-loop/syn-nl-fuel-01/native-ellipsoid-mpc/1/cfg-d06486d3f906e6a9",
       "model_id": "syn-nl-fuel-01/ode/1",
       "objective_id": "syn-nl-fuel-01/dimensionless-quadratic/1",
       "operation_roles": {
@@ -5546,7 +5546,7 @@
         },
         {
           "path": "src/geometry/affine_sum.cpp",
-          "sha256": "d6ca503a1c0f5e94a3434ef635b7f4d51dbd0aff86a8d6bed9a59cc692456a02"
+          "sha256": "91bf76f6cad2854b37b7331c701cc63359c19efdb8001e73e29f3526c657079d"
         },
         {
           "path": "src/geometry/hull_reducer.cpp",
