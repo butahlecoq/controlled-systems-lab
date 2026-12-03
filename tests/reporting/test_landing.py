@@ -109,6 +109,12 @@ class LandingTests(unittest.TestCase):
         self.assertIn("without exact deletion certificates", family.summary)
         self.assertIn("rather than an exactness or scaling claim", family.summary)
 
+    def test_kalev_reachability_milestone_has_a_bounded_geometry_description(self):
+        family = landing.FAMILIES[landing.family_for("kalev-reachability-milestone-1-20261203-v1")]
+        self.assertEqual(family.group, "geometry")
+        self.assertIn("matches sequential Shorikov", family.summary)
+        self.assertIn("open reducer limit", family.summary)
+
     def test_repeated_it17_dyadic_pilot_has_a_geometry_family_description(self):
         family = landing.FAMILIES[landing.family_for("exp02-it17-dyadic-interior-20261027-r1")]
         self.assertEqual(family.group, "geometry")

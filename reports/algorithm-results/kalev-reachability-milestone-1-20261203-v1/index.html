@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milestone 1: Kalev reduction on published reachability systems</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;color:#1f2328;background:#f6f8fa;margin:0}
+main{max-width:1180px;margin:0 auto;padding:2rem 1.25rem 4rem}
+header{background:#0b3d2e;color:#fff;padding:1.6rem 1.25rem;border-radius:10px}
+header .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;opacity:.8;margin:0 0 .4rem}
+header h1{margin:0;font-size:2rem;line-height:1.15}
+header p{margin:.7rem 0 0;max-width:90ch}
+.milestone{display:inline-block;background:#2da44e;color:#fff;padding:.25rem .6rem;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.05em}
+section{background:#fff;border:1px solid #d0d7de;border-radius:10px;padding:1.2rem 1.4rem;margin-top:1.2rem}
+h2{margin:.1rem 0 .7rem;font-size:1.35rem} h3{margin:1.2rem 0 .5rem;font-size:1.08rem}
+p{max-width:95ch}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem;font-size:.9rem}
+caption{text-align:left;font-weight:600;padding:.3rem 0;color:#57606a}
+th,td{border:1px solid #d0d7de;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa} td:not(:first-child){font-variant-numeric:tabular-nums}
+figure{margin:1rem 0} img{max-width:100%;height:auto;border:1px solid #d0d7de;border-radius:6px;background:#fff}
+code{background:#f6f8fa;border:1px solid #d0d7de;border-radius:4px;padding:.05rem .3rem;font-size:.88em}
+.limits{border-left:4px solid #d29922;background:#fff8c5;padding:.8rem 1rem;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}
+.metric{border:1px solid #d0d7de;border-radius:8px;padding:.8rem}
+.metric b{display:block;font-size:1.5rem;color:#0b3d2e}
+</style>
+</head>
+<body><main>
+<header>
+<p class="eyebrow">CSL algorithm reports</p>
+<span class="milestone">Milestone 1</span>
+<h1>Kalev hull reduction on the published reachability systems</h1>
+<p>First major milestone on the Kalev path: every published finite-vertex reachability system in this repository that can be exercised at scale preserves its convex hull under the approximate legacy Kalev reducer, while reducer time falls by up to three orders of magnitude. The highest-dimensional published systems are generator-based; their projection witnesses are measured separately, and the 16-state case remains beyond the current reducer budget.</p>
+</header>
+
+<section>
+<h2>Milestone result</h2>
+<div class="grid">
+<div class="metric"><b>180x–2,199x</b>Kalev vs sequential Shorikov at the largest 3D stages</div>
+<div class="metric"><b>3.5x</b>end-to-end Buryatia 4D speedup vs sequential</div>
+<div class="metric"><b>756 vs 16,384</b>Buryatia 4D vertices: Kalev vs the unreduced LP fallback</div>
+<div class="metric"><b>0.0</b>terminal support difference on every finite-vertex system</div>
+</div>
+<p>The measured finite-vertex systems are the two 3-state Slide 33 variants, the two 3-state Slide 50 variants, the Buryatia 4-D recurrence, and the 4-D archival 2017 corner-cloud derivation. All are published in this repository. The 2-D systems are intentionally excluded as less informative for this reducer.</p>
+</section>
+
+<section>
+<h2>Published system inventory</h2>
+<p>The repository publishes both finite-vertex clouds and generator-set (zonotope) recurrences. Kalev is a finite-point reducer, so it applies only to the finite-vertex rows; the generator rows are handled by support propagation in their published reports.</p>
+<table><caption>Published systems considered in this milestone</caption><thead><tr><th>System</th><th>States</th><th>Controls</th><th>Horizon</th><th>Representation</th><th>Status</th></tr></thead><tbody><tr><td>bulaev-2016-slide33/illustrated-seven/1</td><td>3</td><td>1</td><td>7</td><td>finite V candidate cloud</td><td>measured</td></tr><tr><td>bulaev-2016-slide33/literal-eight/1</td><td>3</td><td>1</td><td>8</td><td>finite V candidate cloud</td><td>measured</td></tr><tr><td>bulaev-2016-slide50/authored-box/illustrated-five/1</td><td>3</td><td>2</td><td>5</td><td>finite V candidate cloud</td><td>measured</td></tr><tr><td>bulaev-2016-slide50/authored-box/literal-six/1</td><td>3</td><td>2</td><td>6</td><td>finite V candidate cloud</td><td>measured</td></tr><tr><td>buryatia-dim4-matlab-literal-affine/1</td><td>4</td><td>2</td><td>7</td><td>finite V affine sum</td><td>measured end-to-end</td></tr><tr><td>archival-2017-4d-scalar-reachability/1</td><td>4</td><td>1</td><td>15</td><td>generator set; derived corner cloud</td><td>measured derived corners</td></tr><tr><td>flexible-pitch/synthetic-8-state/1</td><td>8</td><td>1</td><td>40</td><td>generator set; projection witnesses</td><td>measured witness proxy</td></tr><tr><td>spatial-flight/b-consistent-body9-synthetic/1</td><td>9</td><td>3</td><td>20</td><td>generator set; projection witnesses</td><td>measured witness proxy</td></tr><tr><td>flexible-pitch/synthetic-12-state/1</td><td>12</td><td>1</td><td>40</td><td>generator set; projection witnesses</td><td>measured witness proxy</td></tr><tr><td>flexible-pitch/synthetic-16-state/1</td><td>16</td><td>1</td><td>40</td><td>generator set; projection witnesses</td><td>not completed at 10M pivots</td></tr></tbody></table>
+</section>
+
+<section>
+<h2>Buryatia 4-D end-to-end</h2>
+<p>Seven literal affine updates, two controls, four control corners per update, and up to 16,384 generated candidates. The certified LP reducer returns <code>incomplete</code> on this workload and the affine-sum pipeline conservatively keeps all candidates; Kalev returns the 756-point hull. All five methods reproduce the same terminal volume, 40808.165575.</p>
+<table><caption>Buryatia 4-D medians of three runs</caption><thead><tr><th>Reducer</th><th>Affine-sum ms</th><th>Terminal vertices</th><th>Speedup vs sequential</th></tr></thead><tbody><tr><td>lp</td><td>1497.3</td><td>16384</td><td>1.23</td></tr><tr><td>legacy-sequential</td><td>1836.5</td><td>756</td><td>1.00</td></tr><tr><td>legacy-goranov</td><td>2973.4</td><td>756</td><td>0.62</td></tr><tr><td>legacy-bulaev</td><td>1193.4</td><td>756</td><td>1.54</td></tr><tr><td>legacy-kalev</td><td>521.1</td><td>756</td><td>3.52</td></tr></tbody></table>
+<figure><img src="buryatia-time.svg" alt="Buryatia 4-D affine-sum time by reducer"></figure>
+</section>
+
+<section>
+<h2>Finite-vertex published systems</h2>
+<p>Stage-level medians of three runs. The retained-vertex count is the sequential result; Kalev matched it on every stage. Bulaev is budget-sensitive on one stage and retained extra points there.</p>
+<table>
+<thead><tr><th>Dataset</th><th>Stage</th><th>Points</th><th>Retained</th><th>Sequential ms</th><th>Kalev ms</th><th>Speedup</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>slide33-illustrated</td><td>0</td><td>8</td><td>8</td><td>0.043023</td><td>0.056293</td><td>0.8</td><td></td></tr><tr><td>slide33-illustrated</td><td>1</td><td>16</td><td>8</td><td>0.215672</td><td>0.04428</td><td>4.9</td><td></td></tr><tr><td>slide33-illustrated</td><td>2</td><td>32</td><td>12</td><td>0.647154</td><td>0.130744</td><td>4.9</td><td></td></tr><tr><td>slide33-illustrated</td><td>3</td><td>64</td><td>12</td><td>1.972472</td><td>0.217627</td><td>9.1</td><td></td></tr><tr><td>slide33-illustrated</td><td>4</td><td>128</td><td>12</td><td>6.178136</td><td>0.383012</td><td>16.1</td><td></td></tr><tr><td>slide33-illustrated</td><td>5</td><td>256</td><td>12</td><td>7.561493</td><td>0.236764</td><td>31.9</td><td></td></tr><tr><td>slide33-illustrated</td><td>6</td><td>512</td><td>12</td><td>24.562383</td><td>0.311984</td><td>78.7</td><td></td></tr><tr><td>slide33-illustrated</td><td>7</td><td>1024</td><td>12</td><td>96.719646</td><td>0.535477</td><td>180.6</td><td></td></tr><tr><td>slide33-literal</td><td>0</td><td>8</td><td>8</td><td>0.116566</td><td>0.062718</td><td>1.9</td><td></td></tr><tr><td>slide33-literal</td><td>1</td><td>16</td><td>8</td><td>0.244376</td><td>0.054267</td><td>4.5</td><td></td></tr><tr><td>slide33-literal</td><td>2</td><td>32</td><td>12</td><td>0.285653</td><td>0.060623</td><td>4.7</td><td></td></tr><tr><td>slide33-literal</td><td>3</td><td>64</td><td>12</td><td>1.704629</td><td>0.183615</td><td>9.3</td><td></td></tr><tr><td>slide33-literal</td><td>4</td><td>128</td><td>12</td><td>5.221862</td><td>0.274478</td><td>19.0</td><td></td></tr><tr><td>slide33-literal</td><td>5</td><td>256</td><td>12</td><td>7.60654</td><td>0.200865</td><td>37.9</td><td></td></tr><tr><td>slide33-literal</td><td>6</td><td>512</td><td>12</td><td>32.888643</td><td>0.345368</td><td>95.2</td><td></td></tr><tr><td>slide33-literal</td><td>7</td><td>1024</td><td>12</td><td>98.560048</td><td>0.557827</td><td>176.7</td><td></td></tr><tr><td>slide33-literal</td><td>8</td><td>2048</td><td>12</td><td>438.29123</td><td>1.122846</td><td>390.3</td><td>Bulaev retained 14 vs 12</td></tr><tr><td>slide50-illustrated</td><td>0</td><td>8</td><td>8</td><td>0.047004</td><td>0.043931</td><td>1.1</td><td></td></tr><tr><td>slide50-illustrated</td><td>1</td><td>32</td><td>22</td><td>0.257856</td><td>0.104134</td><td>2.5</td><td></td></tr><tr><td>slide50-illustrated</td><td>2</td><td>128</td><td>44</td><td>2.851781</td><td>0.473248</td><td>6.0</td><td></td></tr><tr><td>slide50-illustrated</td><td>3</td><td>512</td><td>74</td><td>34.799375</td><td>2.189331</td><td>15.9</td><td></td></tr><tr><td>slide50-illustrated</td><td>4</td><td>2048</td><td>112</td><td>551.184141</td><td>6.010166</td><td>91.7</td><td></td></tr><tr><td>slide50-illustrated</td><td>5</td><td>8192</td><td>158</td><td>6547.417345</td><td>17.882644</td><td>366.1</td><td></td></tr><tr><td>slide50-literal</td><td>0</td><td>8</td><td>8</td><td>0.060133</td><td>0.037784</td><td>1.6</td><td></td></tr><tr><td>slide50-literal</td><td>1</td><td>32</td><td>22</td><td>0.237462</td><td>0.112934</td><td>2.1</td><td></td></tr><tr><td>slide50-literal</td><td>2</td><td>128</td><td>44</td><td>2.391034</td><td>0.502582</td><td>4.8</td><td></td></tr><tr><td>slide50-literal</td><td>3</td><td>512</td><td>74</td><td>26.737885</td><td>1.662235</td><td>16.1</td><td></td></tr><tr><td>slide50-literal</td><td>4</td><td>2048</td><td>112</td><td>387.347225</td><td>5.418326</td><td>71.5</td><td></td></tr><tr><td>slide50-literal</td><td>5</td><td>8192</td><td>158</td><td>6569.113368</td><td>18.280183</td><td>359.4</td><td></td></tr><tr><td>slide50-literal</td><td>6</td><td>32768</td><td>212</td><td>132996.610188</td><td>60.470148</td><td>2199.4</td><td></td></tr>
+</tbody></table>
+<figure><img src="finite-v-speedup.svg" alt="Kalev speedup versus generated point count"></figure>
+<table><caption>Terminal hull-quality checks</caption><thead><tr><th>Dataset</th><th>Stage</th><th>Points</th><th>Sequential vertices</th><th>Kalev vertices</th><th>Kalev matches sequential</th><th>Support difference</th><th>Note</th></tr></thead><tbody><tr><td>slide33-illustrated</td><td>7</td><td>1024</td><td>12</td><td>12</td><td>true</td><td>0.0</td><td></td></tr><tr><td>slide33-literal</td><td>8</td><td>2048</td><td>12</td><td>12</td><td>true</td><td>0.0</td><td>Bulaev retained 14 points; budget-sensitive on this stage</td></tr><tr><td>slide50-illustrated</td><td>5</td><td>8192</td><td>158</td><td>158</td><td>true</td><td>0.0</td><td></td></tr><tr><td>slide50-literal</td><td>6</td><td>32768</td><td>212</td><td>212</td><td>true</td><td>0.0</td><td></td></tr></tbody></table>
+<p>The Slide 50 literal-six case is the largest finite-vertex cloud in the repository suite: 32,768 generated points reduce to 212 vertices. Sequential Shorikov takes about 133 s; Kalev takes 60.5 ms, a 2,199x reduction. Slide 33 literal-eight is the only terminal case where Bulaev retains extra points (14 vs 12); Kalev matches the sequential 12 exactly.</p>
+</section>
+
+<section>
+<h2>Four-state archival corner cloud</h2>
+<p>The published four-state 2017 case is a generator recurrence. To exercise the reducer, the saved generator records are expanded to their exact corner cloud: 65,536 candidates at stage 12 and 524,288 at stage 15. Kalev reproduces the generator support function to 2.7e-15 and 1.8e-15 respectively over 2,000 random directions.</p>
+<table><caption>Four-state corner-cloud reduction</caption><thead><tr><th>Stage</th><th>Points</th><th>Kalev vertices</th><th>Kalev ms</th><th>Bulaev ms</th><th>Sequential status</th><th>Support difference</th></tr></thead><tbody><tr><td>12</td><td>65536</td><td>1152</td><td>5094.4</td><td>32984.0</td><td>timeout &gt;600000</td><td>2.665e-15</td></tr><tr><td>15</td><td>524288</td><td>1976</td><td>123686.4</td><td>563330.8</td><td>not run; dense-capacity and runtime budget</td><td>1.776e-15</td></tr></tbody></table>
+<p>At stage 12, sequential Shorikov exceeded a 600 s budget; at stage 15 it was not run because the dense tableau capacity and runtime budget are exceeded. Kalev is 6.5x faster than Bulaev at stage 12 and 4.6x at stage 15.</p>
+</section>
+
+<section>
+<h2>Highest-dimensional published systems</h2>
+<p>The 8-, 9-, 12- and 16-state published reports propagate generator sets and publish finite projection-witness points. These points are not the full reachable set; they are the repository's saved boundary witnesses. The table measures the reducer on those witnesses and checks that the retained subset preserves the witness support function.</p>
+<table><caption>High-dimensional projection-witness proxies</caption><thead><tr><th>Dataset</th><th>States</th><th>Points</th><th>Retained</th><th>Sequential ms</th><th>Kalev ms</th><th>Support difference</th></tr></thead><tbody><tr><td>flexible-pitch-8d</td><td>8</td><td>368</td><td>368</td><td>223.1</td><td>44.8</td><td>0.0</td></tr><tr><td>spatial-flight-9d</td><td>9</td><td>828</td><td>796</td><td>1795.8</td><td>294.9</td><td>0.0</td></tr><tr><td>flexible-pitch-12d</td><td>12</td><td>578</td><td>562</td><td>1385.5</td><td>211.6</td><td>0.0</td></tr></tbody></table>
+<figure><img src="highdim-time.svg" alt="Reducer time versus state dimension"></figure>
+<h3>16-state limit</h3>
+<p>The 16-state flexible-pitch case is the highest-dimensional published system. Its exact corner cloud has 57 independent generators and cannot be enumerated. On the 778 saved 16-D projection witnesses, both Bulaev and Kalev exhaust the default 100,000-pivot budget; Kalev exhausts a 10,000,000-pivot budget after 113.6 s. The 16-state case is therefore recorded as an open limit, not as a completed reduction.</p>
+<table><caption>16-state witness attempt</caption><thead><tr><th>Reducer</th><th>Pivot limit</th><th>Elapsed ms</th><th>Status</th></tr></thead><tbody><tr><td>bulaev</td><td>100000</td><td>22613.0</td><td>pivot budget exhausted</td></tr><tr><td>kalev</td><td>100000</td><td>1119.7</td><td>pivot budget exhausted</td></tr><tr><td>kalev</td><td>10000000</td><td>113562.9</td><td>pivot budget exhausted</td></tr></tbody></table>
+</section>
+
+<section class="limits">
+<h2>Evidence limits</h2>
+<p>Kalev is an approximate legacy reducer and emits no exact deletion certificates. The finite-vertex quality checks compare the retained coordinate sets and support functions against the sequential Shorikov baseline; they are empirical checks on the saved clouds, not a proof that the implementation is exact on every input. The Buryatia end-to-end run deliberately enables the uncertified-reduction admission path; the default pipeline remains certificate-validating and unchanged. The four-state and high-dimensional rows are derived from published generator or projection records rather than from a new nonlinear reachability run. Timings are single-host descriptive observations, not a scalability or universal speedup claim. The 2-D published systems are excluded by scope.</p>
+</section>
+
+<section>
+<h2>Reproduction</h2>
+<p>Build the experiment source with <code>-DCSL_BUILD_BURYATIA_REPORT=ON -DCSL_ENABLE_HIGHS=ON -DCSL_ENABLE_QHULL=ON</code>. Run the Buryatia driver with <code>CSL_HULL_REDUCER=lp|legacy-sequential|legacy-goranov|legacy-bulaev|legacy-kalev</code>. The finite-vertex and high-dimensional tables use <code>input/reduce_csv.cpp</code> over the saved repository CSVs. Raw measurement records, the experiment source snapshot, and the exact commands are retained in <code>input/</code> and <code>source/</code>.</p>
+<p><a href="kalev-reachability-milestone-1-20261203-v1.zip">Download the offline ZIP</a> · <a href="manifest.json">Manifest</a> · <a href="SHA256SUMS">SHA256SUMS</a></p>
+</section>
+</main></body></html>

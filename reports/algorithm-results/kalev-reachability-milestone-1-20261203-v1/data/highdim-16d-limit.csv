@@ -1,0 +1,4 @@
+method,pivot_limit,ms,retained_vertices,status
+bulaev,100000,22613.0,,pivot budget exhausted
+kalev,100000,1119.7,,pivot budget exhausted
+kalev,10000000,113562.9,,pivot budget exhausted

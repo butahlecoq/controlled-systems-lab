@@ -2,6 +2,39 @@
 
 The owner requires an English HTML report whenever an implemented algorithm can produce numerical results. Reports are deliverables of the algorithm work, not a feature deferred until the complete optimal-control application exists. Existing scientific and implementation acceptance criteria remain binding.
 
+## Milestone 1 — Kalev on the published reachability systems
+
+The first major milestone on the Kalev path is the
+[reachability milestone bundle](../../reports/algorithm-results/kalev-reachability-milestone-1-20261203-v1/).
+It applies the approximate legacy Kalev reducer to every published
+finite-vertex reachability system in this repository that can be exercised at
+scale, and records the generator-based high-dimensional systems separately.
+
+On the 3-state Slide 33 and Slide 50 clouds, Kalev matches the sequential
+Shorikov terminal hull exactly while reducing the largest stages from 96.7 ms
+to 0.54 ms (180x), 438.3 ms to 1.12 ms (390x), 6,547 ms to 17.9 ms (366x), and
+133.0 s to 60.5 ms (2,199x). On the 4-D Buryatia recurrence, Kalev is 3.5x
+faster end-to-end than sequential Shorikov and 2.9x faster than the certified
+LP reducer, and returns the minimal 756-vertex hull instead of the LP
+fallback's 16,384 candidates, with the same terminal volume
+`40808.165575`. The 4-D archival corner clouds reduce from 65,536 and 524,288
+candidates with support agreement to `2.7e-15` and `1.8e-15`; the largest
+stage is 4.6x faster than Bulaev and sequential exceeded a 600 s budget at the
+smaller stage. The 8-, 9- and 12-state projection-witness proxies complete with
+zero support difference; the 16-state flexible-pitch case exhausts a
+10,000,000-pivot budget and remains an open limit.
+
+Kalev remains approximate and emits no exact deletion certificates. The
+finite-vertex quality checks compare retained coordinates and support functions
+with the sequential baseline on the saved clouds; they are not an exactness
+proof. The Buryatia run explicitly enables uncertified reductions, while the
+default pipeline remains certificate-validating. The four-state and
+high-dimensional rows derive from published generator or projection records,
+not from a new nonlinear reachability run. Timings are descriptive single-host
+observations, and the 2-D published systems are excluded by scope. The bundle
+is staged by the Pages workflow; deployment and live URL/hash verification
+remain pending.
+
 ## Native terminal-cost correction
 
 [Issue #980](https://github.com/butahlecoq/controlled-systems-lab/issues/980)
