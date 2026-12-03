@@ -1330,7 +1330,8 @@ target_compile_definitions(csl_ext02_portfolio_report PRIVATE $<$<CONFIG:Release
 target_compile_definitions(csl_ext02_portfolio_report PRIVATE
   "CSL_EXT02_CAPTURE_SCENARIO_SHA256=\"${EXT02_CAPTURE_SCENARIO_SHA256}\"")
 target_link_libraries(csl_ext02_portfolio_report PRIVATE CSL::finite_mixed_branch
-  CSL::strategy_a CSL::affine_sum CSL::qhull_conversion CSL::highs_lp CSL::highs_convex)
+  CSL::strategy_a CSL::affine_sum CSL::qhull_conversion CSL::highs_lp CSL::highs_convex
+  CSL::legacy_kalev_hull)
 if(BUILD_TESTING)
   find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
   add_test(NAME ext02_portfolio_report_smoke COMMAND Python3::Interpreter
@@ -1559,7 +1560,7 @@ add_executable(csl_syn01_nominal_forward_report benchmarks/reporting/syn01/nomin
 target_compile_features(csl_syn01_nominal_forward_report PRIVATE cxx_std_20)
 target_compile_definitions(csl_syn01_nominal_forward_report PRIVATE $<$<CONFIG:Release>:NDEBUG>)
 target_include_directories(csl_syn01_nominal_forward_report SYSTEM PRIVATE ${csl_json_SOURCE_DIR}/single_include)
-target_link_libraries(csl_syn01_nominal_forward_report PRIVATE CSL::nominal_forward CSL::affine_sum CSL::hull CSL::highs_lp CSL::qhull_conversion CSL::phase_one)
+target_link_libraries(csl_syn01_nominal_forward_report PRIVATE CSL::nominal_forward CSL::affine_sum CSL::hull CSL::highs_lp CSL::qhull_conversion CSL::phase_one CSL::legacy_kalev_hull)
 if(MSVC)
 target_compile_options(csl_syn01_nominal_forward_report PRIVATE /W4 /WX /permissive-)
 else()
@@ -1654,7 +1655,7 @@ target_compile_features(csl_buryatia_dim4_report PRIVATE cxx_std_20)
 target_include_directories(csl_buryatia_dim4_report SYSTEM PRIVATE ${csl_json_SOURCE_DIR}/single_include)
 target_link_libraries(csl_buryatia_dim4_report PRIVATE
   CSL::affine_sum CSL::approximation CSL::generator_adapter CSL::quickhull_2d
-  CSL::highs_lp CSL::qhull_conversion)
+  CSL::highs_lp CSL::qhull_conversion CSL::legacy_kalev_hull)
 if(MSVC)
 target_compile_options(csl_buryatia_dim4_report PRIVATE /W4 /WX /permissive-)
 else()

@@ -1,0 +1,32 @@
+{
+  "dataset": "flexible-pitch-16d-projection-witnesses",
+  "dimension": 16,
+  "stage": 40,
+  "points": 778,
+  "default_pivot_budget": 100000,
+  "runs": [
+    {
+      "method": "sequential",
+      "status": "not_run",
+      "note": "projected witness set; sequential was not run after 12-D exceeded the practical budget"
+    },
+    {
+      "method": "bulaev",
+      "status": "pivot_budget_exhausted",
+      "pivots": 100000,
+      "ms": 22613.0
+    },
+    {
+      "method": "kalev",
+      "status": "pivot_budget_exhausted",
+      "pivots": 100000,
+      "ms": 1119.7
+    },
+    {
+      "method": "kalev",
+      "status": "pivot_budget_exhausted",
+      "pivots": 10000000,
+      "ms": 113562.9
+    }
+  ]
+}

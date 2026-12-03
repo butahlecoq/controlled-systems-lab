@@ -1,0 +1,49 @@
+{
+  "buryatia_4d": {
+    "kalev_ms": 521.1,
+    "kalev_vertices": 756,
+    "lp_vertices": 16384,
+    "sequential_ms": 1836.5,
+    "sequential_vertices": 756,
+    "speedup": 3.52,
+    "volume": 40808.165575
+  },
+  "evidence_limits": [
+    "Kalev is approximate and emits no exact deletion certificates.",
+    "Finite-vertex quality checks compare retained coordinates and support functions with sequential Shorikov on the saved clouds; they are not a proof of exactness.",
+    "The Buryatia end-to-end run enables allow_uncertified_reductions; the default pipeline remains certificate-validating and unchanged.",
+    "Four-state and high-dimensional rows are derived from published generator or projection records, not a new nonlinear reachability run.",
+    "Timings are single-host descriptive observations, not a scalability or universal speedup claim.",
+    "The 2-D published systems are excluded by scope."
+  ],
+  "finite_vertex_systems": 6,
+  "four_state_4d": {
+    "max_support_difference": 2.7e-15,
+    "stage_12_speedup_vs_bulaev": 6.47,
+    "stage_15_speedup_vs_bulaev": 4.55
+  },
+  "headline": "Kalev preserves the hull of every measured finite-vertex published reachability system and reduces reducer time by up to 2,199x in 3-D and 3.5x end-to-end in 4-D.",
+  "highdim": {
+    "12d_kalev_ms": 211.6,
+    "16d_status": "pivot budget exhausted at 10M pivots",
+    "8d_kalev_ms": 44.8,
+    "9d_kalev_ms": 294.9
+  },
+  "largest_finite_vertex_cloud": {
+    "dataset": "slide50-literal",
+    "kalev_ms": 60.47,
+    "points": 32768,
+    "sequential_ms": 132996.6,
+    "speedup": 2199.4,
+    "stage": 6,
+    "vertices": 212
+  },
+  "milestone": 1,
+  "quality": {
+    "buryatia_volume_equal": true,
+    "finite_vertex_terminal_support_difference": 0.0,
+    "highdim_witness_support_difference": 0.0
+  },
+  "report_id": "kalev-reachability-milestone-1-20261203-v1",
+  "schema": "csl.kalev-reachability.summary/1"
+}

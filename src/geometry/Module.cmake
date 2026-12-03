@@ -19,6 +19,16 @@ else()
   target_compile_options(csl_legacy_btulshor PRIVATE -ffp-contract=off -fno-fast-math)
 endif()
 
+csl_add_library(csl_legacy_shorikov STATIC src/geometry/legacy_shorikov.cpp)
+if(MSVC)
+  target_compile_options(csl_legacy_shorikov PRIVATE /fp:strict)
+else()
+  target_compile_options(csl_legacy_shorikov PRIVATE -ffp-contract=off -fno-fast-math)
+endif()
+
+csl_add_library(csl_legacy_kalev_hull STATIC src/geometry/legacy_kalev_hull.cpp)
+target_link_libraries(csl_legacy_kalev_hull PUBLIC CSL::hull PRIVATE CSL::legacy_shorikov)
+
 csl_add_library(csl_bounded_hull_checker STATIC src/geometry/bounded_hull_checker.cpp)
 target_link_libraries(csl_bounded_hull_checker PUBLIC CSL::resolved_problem PRIVATE CSL::quickhull_2d)
 

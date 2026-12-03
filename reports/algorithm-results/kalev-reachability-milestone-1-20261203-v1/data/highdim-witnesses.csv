@@ -1,0 +1,4 @@
+dataset,dimension,points,retained_vertices,sequential_ms,bulaev_ms,kalev_ms,max_support_difference,status
+flexible-pitch-8d,8,368,368,223.1,258.5,44.8,0.0,complete
+spatial-flight-9d,9,828,796,1795.8,9783.9,294.9,0.0,complete
+flexible-pitch-12d,12,578,562,1385.5,1537.4,211.6,0.0,complete

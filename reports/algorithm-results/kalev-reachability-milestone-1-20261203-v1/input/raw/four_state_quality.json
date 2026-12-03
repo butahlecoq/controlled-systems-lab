@@ -1,0 +1,14 @@
+{
+  "12": {
+    "points": 65536,
+    "retained": 1152,
+    "max_support_diff_vs_generator": 2.6645352591003757e-15,
+    "ms": 5094.385976
+  },
+  "15": {
+    "points": 524288,
+    "retained": 1976,
+    "max_support_diff_vs_generator": 1.7763568394002505e-15,
+    "ms": 123686.401176
+  }
+}

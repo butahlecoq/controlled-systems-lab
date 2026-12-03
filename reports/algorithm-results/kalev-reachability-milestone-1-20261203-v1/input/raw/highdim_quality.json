@@ -1,0 +1,29 @@
+[
+  {
+    "dataset": "flexible-pitch-8d",
+    "dimension": 8,
+    "points": 368,
+    "retained": 368,
+    "max_support_diff": 0.0,
+    "ms": 44.830251,
+    "status": "complete"
+  },
+  {
+    "dataset": "spatial-flight-9d",
+    "dimension": 9,
+    "points": 828,
+    "retained": 796,
+    "max_support_diff": 0.0,
+    "ms": 294.918131,
+    "status": "complete"
+  },
+  {
+    "dataset": "flexible-pitch-12d",
+    "dimension": 12,
+    "points": 578,
+    "retained": 562,
+    "max_support_diff": 0.0,
+    "ms": 211.561139,
+    "status": "complete"
+  }
+]

@@ -123,6 +123,11 @@
       "owner": "scripts/reports/stage_kalev_hull.py"
     },
     {
+      "route": "kalev-reachability-milestone-1-20261203-v1/index.html",
+      "disposition": "maintained",
+      "owner": "scripts/reports/stage_kalev_reachability.py"
+    },
+    {
       "route": "closed-loop-history-functional/native-parallelotope-d6fc-v1/index.html",
       "disposition": "frozen",
       "owner": "scripts/reports/native_parallelotope_functional.py",

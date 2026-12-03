@@ -4,6 +4,8 @@
 #include <csl/reachability/nominal_forward.hpp>
 #include <nlohmann/json.hpp>
 
+#include "../hull_reducer_selection.hpp"
+
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -73,12 +75,14 @@ template<class Port> const Identity& selected_identity(const PreparedProvider<Po
 }
 DependencyBundle dependencies() {
     const adapters::lp::HighsLPOptions lp_options{std::nullopt};
-    const adapters::polyhedral::QhullOptions qhull_options{std::nullopt,std::nullopt,{}};
+    const adapters::polyhedral::QhullOptions qhull_options{std::nullopt,std::nullopt,{}, {}};
     const geometry::polyhedral::ProjectionOptions projection_options{geometry::polyhedral::ProjectionOutput::h,std::nullopt};
-    const geometry::AffineSumOptions affine_options{std::nullopt,{}};
+    auto reducer = csl_reporting::select_hull_reducer();
+    const geometry::AffineSumOptions affine_options{
+        std::nullopt, {}, reducer.uncertified};
     auto lp=take(adapters::lp::make_highs_registration(lp_options));
     auto converter=take(adapters::polyhedral::make_qhull_registration(lp,qhull_options));
-    auto hull=geometry::make_lp_hull_reducer_registration();
+    auto hull=std::move(reducer.registration);
     auto projection=geometry::polyhedral::make_projection_registration(projection_options);
     auto affine=geometry::make_affine_sum_registration({
         selected(hull,""), selected(lp,"csl.program-result.v1"), selected(converter,"csl.polyhedron.v")},affine_options);

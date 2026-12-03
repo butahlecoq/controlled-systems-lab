@@ -1,0 +1,5 @@
+dataset,stage,points,sequential_vertices,bulaev_vertices,kalev_vertices,kalev_matches_sequential,max_support_difference,note
+slide33-illustrated,7,1024,12,12,12,true,0.0,
+slide33-literal,8,2048,12,14,12,true,0.0,Bulaev retained 14 points; budget-sensitive on this stage
+slide50-illustrated,5,8192,158,158,158,true,0.0,
+slide50-literal,6,32768,212,212,212,true,0.0,

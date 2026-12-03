@@ -335,6 +335,17 @@ FAMILIES = {
         "method without exact deletion certificates, and the timings are descriptive single-host "
         "observations rather than an exactness or scaling claim.",
     ),
+    "kalev-reachability": Family(
+        r"kalev-reachability-milestone-1-\d{8}-v\d+",
+        "geometry",
+        "Kalev reachability milestone 1",
+        "Applies the approximate legacy Kalev reducer to the published finite-vertex reachability "
+        "systems in this repository. The retained hull matches sequential Shorikov on the measured "
+        "terminal clouds, while the largest 3-D case is about 2,200 times faster; the 4-D Buryatia "
+        "and four-state corner clouds are measured separately. The highest-dimensional generator "
+        "systems are represented by projection-witness proxies, and the 16-state case remains an "
+        "open reducer limit rather than a completed result.",
+    ),
     "geo02": Family(
         r"geo02-\d{8}T\d{6}Z-[0-9a-f]{12,64}",
         "geometry",

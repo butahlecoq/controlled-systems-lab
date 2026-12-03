@@ -1,0 +1,60 @@
+{
+  "build": {
+    "configuration": "Release",
+    "options": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=OFF",
+      "-DCSL_BUILD_BURYATIA_REPORT=ON",
+      "-DCSL_ENABLE_HIGHS=ON",
+      "-DCSL_ENABLE_QHULL=ON"
+    ],
+    "targets": [
+      "csl_buryatia_dim4_report",
+      "csl_ext02_portfolio_report",
+      "csl_syn01_nominal_forward_report"
+    ]
+  },
+  "compiler": "c++ (GCC) 16.2.1 20260810",
+  "evidence_limits": [
+    "Kalev is approximate and emits no exact deletion certificates.",
+    "Finite-vertex quality checks compare retained coordinates and support functions with sequential Shorikov on the saved clouds; they are not a proof of exactness.",
+    "The Buryatia end-to-end run enables allow_uncertified_reductions; the default pipeline remains certificate-validating and unchanged.",
+    "Four-state and high-dimensional rows are derived from published generator or projection records, not a new nonlinear reachability run.",
+    "Timings are single-host descriptive observations, not a scalability or universal speedup claim.",
+    "The 2-D published systems are excluded by scope."
+  ],
+  "files_sha256": {
+    "source/benchmarks/reporting/buryatia/dim4_driver.cpp": "54fc85fba9f752bc4ef9258169110fec454b0bb2cfa8354477a75705b6aa5b2a",
+    "source/benchmarks/reporting/hull_reducer_selection.hpp": "3176e838d59a498470f5324fdba5886a8275563925b23df790935056b5000df5",
+    "source/benchmarks/scenarios/buryatia-dim4-matlab-literal-affine-v1.json": "276f1c0d456cf2f27a8fcae827538746670a5f04ae5e86b4b17c9a28db51cd35",
+    "source/cmake/OptionalReports.cmake": "4539f20ed99a9ed55e6410155834ecd6141110491e1211f12dafc8dca1a7c16b",
+    "source/include/csl/geometry/affine_sum.hpp": "68b5ae89c2d7b54af523232b33a09bc3441a9bb596346c72d2b89585fe2a8594",
+    "source/include/csl/geometry/legacy_kalev_hull.hpp": "dc83b28e4bf42aac183224054f950eb9545f0d7b670479a6516891c672fd4fbe",
+    "source/include/csl/geometry/legacy_shorikov.hpp": "3869cf8d95e8ece929b57a8803e2edab4ba5ae3b136c7477aa60bdc2f0a1cea5",
+    "source/src/geometry/Module.cmake": "06038d0ab88bf300cf55424071b1cd9bbdeb1e41253cee52dce532ceabeb86af",
+    "source/src/geometry/affine_sum.cpp": "f826aa1e8ba9d9b5a1fc13a5ae66e9a03653a22f65cdd09c8ff664c9f72b3512",
+    "source/src/geometry/legacy_kalev_hull.cpp": "6cfb8b68a11c6027c5f54359a6726284b30722e91d5a8eb553999bf2f17842ff",
+    "source/src/geometry/legacy_shorikov.cpp": "0cc2416b591bf270a3c4246e891fc6842c80994391a5f9b2ab72ae84751575dc"
+  },
+  "generated_utc": "2026-12-03T03:30:00Z",
+  "machine": "x86_64",
+  "measurements": {
+    "buryatia": "CSL_HULL_REDUCER=lp|legacy-sequential|legacy-goranov|legacy-bulaev|legacy-kalev; three repeats per method; affine-sum timing from exact_affine_sum_ns.",
+    "finite_v": "input/reduce_csv.cpp over saved native-model-catalogue-v1 and native-extended-models-v1 V-point CSVs; three repeats per stage; terminal quality recomputed once per method.",
+    "four_state": "input/reduce_csv.cpp over exact corner clouds expanded from native-model-catalogue-v1/four-state/full-state-generators.csv at stages 12 and 15.",
+    "highdim": "input/reduce_csv.cpp over saved projection-witness CSVs for 8-, 9-, 12- and 16-state reports; one run per method; support checked over 500 random directions."
+  },
+  "milestone": 1,
+  "platform": "Linux-7.2.8-9-omarchy-x86_64-with-glibc2.44",
+  "processor": "",
+  "python": "3.14.8",
+  "report_commit_at_render": "cbbfccb82c47d8add153b443f1d589b92b5a2c14",
+  "report_id": "kalev-reachability-milestone-1-20261203-v1",
+  "schema": "csl.kalev-reachability.provenance/1",
+  "sdk_branch": "experiment/kalev-reachability-sdk",
+  "sdk_revision": "ee3eab39cb9d7823a59583fcd9b622c30a3f4976",
+  "source_branch": "experiment/kalev-reachability",
+  "source_commit": "cbbfccb8",
+  "source_commit_note": "Experiment code commit; the report bundle is committed separately on report/kalev-reachability-milestone-1.",
+  "source_repository": "https://github.com/butahlecoq/controlled-systems-lab"
+}

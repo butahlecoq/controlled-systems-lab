@@ -9,6 +9,8 @@
 #include <csl/sets/data.hpp>
 #include <csl/synthesis/strategy_a/strategy.hpp>
 #include <csl/synthesis/strategy_ts01/analytic_profile.hpp>
+
+#include "../hull_reducer_selection.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -98,13 +100,17 @@ RunObservation one_run() {
     auto convex_registration=take(adapters::convex::make_highs_registration());
     auto converter_registration=take(adapters::polyhedral::make_qhull_registration(lp_registration));
     auto projection_registration=geometry::polyhedral::make_projection_registration();
-    auto hull_provider=selected(geometry::make_lp_hull_reducer_registration(),"");
+    auto reducer=csl_reporting::select_hull_reducer();
+    const std::string selected_hull_identity=
+        reducer.registration.identity.id.value+"@"+reducer.registration.identity.version;
+    auto hull_provider=selected(std::move(reducer.registration),"");
     auto affine_lp_provider=selected(lp_registration,"csl.program-result.v1");
     auto affine_converter_provider=selected(converter_registration,"csl.polyhedron.v");
     const auto nested_hull_identity=hull_provider.provenance().actual->id.value+"@"+hull_provider.provenance().actual->version;
-    require(nested_hull_identity=="csl.hull.lp-membership@1.0.0","affine hull provider identity/version differs");
+    require(nested_hull_identity==selected_hull_identity,"affine hull provider identity/version differs");
     auto affine_registration=geometry::make_affine_sum_registration({
-        std::move(hull_provider),std::move(affine_lp_provider),std::move(affine_converter_provider)});
+        std::move(hull_provider),std::move(affine_lp_provider),std::move(affine_converter_provider)},
+        geometry::AffineSumOptions{std::nullopt,{},reducer.uncertified});
     Registry<GeometryPort> projections,affines;Registry<ConversionPort> conversions;
     Registry<LPPort> lp;Registry<ConvexPort> convex;
     const Method projection_method{projection_registration.identity.id,projection_registration.identity.version};

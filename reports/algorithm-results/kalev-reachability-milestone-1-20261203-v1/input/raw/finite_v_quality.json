@@ -1,0 +1,86 @@
+[
+  {
+    "dataset": "slide33-illustrated",
+    "stage": 7,
+    "points": 1024,
+    "retained": {
+      "sequential": 12,
+      "bulaev": 12,
+      "kalev": 12
+    },
+    "coordinate_sets_equal": true,
+    "max_support_diff": {
+      "sequential": 0.0,
+      "bulaev": 0.0,
+      "kalev": 0.0
+    },
+    "ns_ms": {
+      "sequential": 100.317138,
+      "bulaev": 1.242488,
+      "kalev": 0.81708
+    }
+  },
+  {
+    "dataset": "slide33-literal",
+    "stage": 8,
+    "points": 2048,
+    "retained": {
+      "sequential": 12,
+      "bulaev": 13,
+      "kalev": 12
+    },
+    "coordinate_sets_equal": false,
+    "max_support_diff": {
+      "sequential": 0.0,
+      "bulaev": 0.0,
+      "kalev": 0.0
+    },
+    "ns_ms": {
+      "sequential": 389.611938,
+      "bulaev": 2.230681,
+      "kalev": 3.258195
+    }
+  },
+  {
+    "dataset": "slide50-illustrated",
+    "stage": 5,
+    "points": 8192,
+    "retained": {
+      "sequential": 158,
+      "bulaev": 158,
+      "kalev": 158
+    },
+    "coordinate_sets_equal": true,
+    "max_support_diff": {
+      "sequential": 0.0,
+      "bulaev": 0.0,
+      "kalev": 0.0
+    },
+    "ns_ms": {
+      "sequential": 6179.618532,
+      "bulaev": 49.928998,
+      "kalev": 17.336157
+    }
+  },
+  {
+    "dataset": "slide50-literal",
+    "stage": 6,
+    "points": 32768,
+    "retained": {
+      "sequential": 212,
+      "bulaev": 212,
+      "kalev": 212
+    },
+    "coordinate_sets_equal": true,
+    "max_support_diff": {
+      "sequential": 0.0,
+      "bulaev": 0.0,
+      "kalev": 0.0
+    },
+    "ns_ms": {
+      "sequential": 123065.106713,
+      "bulaev": 163.965792,
+      "kalev": 58.241227
+    }
+  }
+]

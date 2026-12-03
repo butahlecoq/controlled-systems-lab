@@ -1,6 +1,7 @@
 #include <csl/adapters/lp/highs.hpp>
 #include <csl/adapters/polyhedral/qhull.hpp>
 #include <csl/geometry/affine_sum.hpp>
+#include <csl/geometry/legacy_kalev_hull.hpp>
 #include <csl/geometry/box_parallelotope.hpp>
 #include <csl/geometry/ellipsoidal.hpp>
 #include <csl/geometry/generator_adapter.hpp>
@@ -15,7 +16,9 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -220,11 +223,12 @@ std::vector<Vector> control_vertices(const Matrix& b) {
     return points;
 }
 
-struct PolyStepResult {OperationResult image;OperationResult sum;SetHandle hull;Json materialization;};
+struct PolyStepResult {OperationResult image;OperationResult sum;SetHandle hull;Json materialization;std::uint64_t elapsed_ns{};};
 
 PolyStepResult poly_step(PolyPipeline& pipeline,
         const SetHandle& previous,const Stage& stage,
         std::size_t k,const ExecutionContext& context={}) {
+    const auto started=std::chrono::steady_clock::now();
     const auto image=pipeline.run(AffineImage{previous,stage.a,Vector(dimension,0.0)},
         "affine-image-"+std::to_string(k),context);
     const auto control=vertices("buryatia-dim4-control-"+std::to_string(k),control_vertices(stage.b));
@@ -234,9 +238,12 @@ PolyStepResult poly_step(PolyPipeline& pipeline,
     // that V result to H and numerically solving its vertices here both repeats
     // the work and can perturb a later recurrence. Carry the actual module
     // output directly; its represented convex hull is the recursive set.
+    const auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now()-started).count();
     return {image,sum,sum.output,{{"provider","csl.geometry.affine-sum"},
         {"vertex_materialization","native affine-sum retained V rows"},
-        {"candidate_reduction_evidence",sum.evidence.assumptions}}};
+        {"candidate_reduction_evidence",sum.evidence.assumptions}},
+        static_cast<std::uint64_t>(elapsed)};
 }
 
 std::vector<Vector> project_points(const std::vector<Vector>& points,const std::array<std::size_t,3>& axes) {
@@ -660,10 +667,34 @@ Json run(bool diagnose_v_h=false) {
     auto diagnostic_h_to_v=prepare<registry::ConversionPort>(
         std::move(diagnostic_h_to_v_registration),conversion_req);
     auto lp=prepare<registry::LPPort>(lp_registration);
-    auto hull=prepare<registry::HullReducerPort>(geometry::make_lp_hull_reducer_registration());
+    const char* reducer_setting=std::getenv("CSL_HULL_REDUCER");
+    const std::string reducer_name=reducer_setting?reducer_setting:"lp";
+    const bool legacy_reducer=reducer_name.rfind("legacy-",0)==0;
+    auto hull_registration=[&] {
+        if(reducer_name=="legacy-sequential")
+            return geometry::make_legacy_hull_reducer_registration(
+                geometry::legacy_shorikov::Method::sequential);
+        if(reducer_name=="legacy-goranov")
+            return geometry::make_legacy_hull_reducer_registration(
+                geometry::legacy_shorikov::Method::goranov);
+        if(reducer_name=="legacy-bulaev")
+            return geometry::make_legacy_hull_reducer_registration(
+                geometry::legacy_shorikov::Method::bulaev);
+        if(reducer_name=="legacy-kalev")
+            return geometry::make_legacy_hull_reducer_registration(
+                geometry::legacy_shorikov::Method::kalev);
+        if(reducer_name!="lp")
+            throw std::runtime_error("CSL_HULL_REDUCER must be lp or a legacy-* method");
+        return geometry::make_lp_hull_reducer_registration();
+    }();
+    const std::string reducer_identity=
+        hull_registration.identity.id.value+"/"+hull_registration.identity.version;
+    auto hull=prepare<registry::HullReducerPort>(std::move(hull_registration));
+    geometry::AffineSumOptions affine_options{exact_candidate_limit,labels()};
+    affine_options.allow_uncertified_reductions=legacy_reducer;
     auto poly_registration=geometry::make_affine_sum_registration(
         geometry::AffineSumDependencies{std::move(hull),std::move(lp),std::move(conversion)},
-        geometry::AffineSumOptions{exact_candidate_limit,labels()});
+        affine_options);
     PolyPipeline poly_ops{prepare<registry::GeometryPort>(std::move(poly_registration),poly_req)};
 
     registry::Requirements generator_req;
@@ -777,9 +808,11 @@ Json run(bool diagnose_v_h=false) {
     record_stage(0,initial_points,initial_zono,"initial singleton",&initial_points,&initial_reduced,
         &box_set,&box_points,&para_points,&para_set,ellipsoid,initial_modules);
 
+    std::uint64_t exact_affine_sum_ns=0;
     for(std::size_t k=0;k<stages.size();++k) {
         const auto& stage=stages[k];
         const auto exact_step=poly_step(poly_ops,exact,stage,k+1);
+        exact_affine_sum_ns+=exact_step.elapsed_ns;
         exact=exact_step.hull;
         const auto exact_points=v_points(exact);
         if(diagnose_v_h) {
@@ -922,6 +955,7 @@ Json run(bool diagnose_v_h=false) {
         record_stage(k+1,exact_points,exact_generator,module_ledger["exact"],
             &reduced_points,&reduced_generator,&box_set,&box_points,&para_points,&para_set,
             ellipsoid,module_ledger);
+        stage_records.back()["affine_sum_ns"]=exact_step.elapsed_ns;
         auto& families=stage_records.back()["families"];
         families[2]["module_invocations"]=reduced_modules;
         families[3]["module_invocations"]["operation"]=module_ledger["box"];
@@ -943,6 +977,9 @@ Json run(bool diagnose_v_h=false) {
             {"reported_manuscript_table",{{"vertices",756},{"volume_rounded",40808.17},
                 {"note","The manuscript model is 8-step and has a different printed A coefficient; numeric agreement alone does not establish figure provenance."}}}}},
         {"comparison_scope","literal 7-update affine script recurrence only; no nonlinear enclosure, feedback, minimax or performance claim"},
+        {"hull_reducer",reducer_identity},
+        {"hull_reduction_evidence",legacy_reducer?"approximate legacy retained subset; no exact deletion certificates":"certified LP membership with exact dyadic deletion certificates"},
+        {"exact_affine_sum_ns",exact_affine_sum_ns},
         {"candidate_policy",{{"exact_affine_sum_candidate_limit",exact_candidate_limit},
             {"derivation","4 control corners per update across 7 updates gives a conservative 4^7 candidate cap."}}},
         {"records",std::move(stage_records)}};
