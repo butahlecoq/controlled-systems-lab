@@ -43,7 +43,8 @@ class LegacyHullWorkspace final : public HullReducerWorkspace {
         const auto outcome = legacy_shorikov::reduce(points, method_);
         if (const auto *result = std::get_if<legacy_shorikov::Result>(&outcome)) {
             HullReduction output{ReductionStatus::complete, result->retained_indices,
-                                std::vector<RemovalCertificate>{}, 0, std::vector<MembershipAttempt>{}};
+                                 std::vector<RemovalCertificate>{}, 0,
+                                 std::vector<MembershipAttempt>{}};
             return output;
         }
         return HullReduction{ReductionStatus::incomplete, {}, {}, 0, {}};
@@ -62,13 +63,10 @@ make_legacy_hull_reducer_registration(legacy_shorikov::Method method) {
             [](const PointCloud &, const registry::Requirements &) -> registry::Capability {
                 return registry::Offer{};
             },
-            [method](const PointCloud &) {
-                return std::make_unique<LegacyHullWorkspace>(method);
-            }};
+            [method](const PointCloud &) { return std::make_unique<LegacyHullWorkspace>(method); }};
 }
 
-registry::Registration<registry::HullReducerPort>
-make_legacy_kalev_hull_reducer_registration() {
+registry::Registration<registry::HullReducerPort> make_legacy_kalev_hull_reducer_registration() {
     return make_legacy_hull_reducer_registration(legacy_shorikov::Method::kalev);
 }
 

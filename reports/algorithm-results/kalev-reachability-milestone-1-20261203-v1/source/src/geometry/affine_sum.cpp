@@ -339,8 +339,7 @@ std::variant<FiniteSet, OperationOutcome> finite_vertices(
 }
 
 bool valid_reduction(const PointCloud &cloud, const HullReduction &reduction,
-                     NumericalPolicy policy, bool allow_uncertified,
-                     double &maximum_residual) {
+                     NumericalPolicy policy, bool allow_uncertified, double &maximum_residual) {
     if (reduction.status != ReductionStatus::complete)
         return false;
     const std::size_t count = cloud.points.size();

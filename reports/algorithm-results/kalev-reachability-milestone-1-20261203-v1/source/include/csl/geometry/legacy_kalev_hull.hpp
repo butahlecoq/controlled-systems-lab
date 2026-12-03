@@ -11,7 +11,6 @@ namespace csl::geometry {
 registry::Registration<registry::HullReducerPort>
 make_legacy_hull_reducer_registration(legacy_shorikov::Method method);
 
-registry::Registration<registry::HullReducerPort>
-make_legacy_kalev_hull_reducer_registration();
+registry::Registration<registry::HullReducerPort> make_legacy_kalev_hull_reducer_registration();
 
 } // namespace csl::geometry
