@@ -31,9 +31,12 @@ proof. The Buryatia run explicitly enables uncertified reductions, while the
 default pipeline remains certificate-validating. The four-state and
 high-dimensional rows derive from published generator or projection records,
 not from a new nonlinear reachability run. Timings are descriptive single-host
-observations, and the 2-D published systems are excluded by scope. The bundle
-is staged by the Pages workflow; deployment and live URL/hash verification
-remain pending.
+observations, and the 2-D published systems are excluded by scope. The report
+is live at the [deployed milestone
+page](https://butahlecoq.github.io/controlled-systems-lab/kalev-reachability-milestone-1-20261203-v1/index.html);
+its HTML, manifest, checksums, summary, provenance, three SVG figures and
+offline ZIP matched the saved bundle byte for byte after deployment, and the
+live archive links the route.
 
 ## Native terminal-cost correction
 
