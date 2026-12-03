@@ -1,0 +1,5 @@
+dataset,stage,raw_points,unique_points,v1_kalev_ms,v2_kalev_ms,retained_vertices
+slide33-illustrated,7,1024,56,0.5355,0.2053,12
+slide33-literal,8,2048,64,1.1228,0.0831,12
+slide50-illustrated,5,8192,8192,17.8826,17.8826,158
+slide50-literal,6,32768,32768,60.4701,60.4701,212

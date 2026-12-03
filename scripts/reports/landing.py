@@ -346,6 +346,15 @@ FAMILIES = {
         "systems are represented by projection-witness proxies, and the 16-state case remains an "
         "open reducer limit rather than a completed result.",
     ),
+    "kalev-reachability-canonicalized": Family(
+        r"kalev-reachability-canonicalized-\d{8}-v\d+",
+        "geometry",
+        "Kalev reachability canonicalization follow-up",
+        "Follow-up to the Kalev reachability milestone. Exact duplicate boundary witnesses, not "
+        "dimension, caused the 16-state simplex cycling; canonicalizing them resolves the 16-state "
+        "case and accelerates the 3-D Slide 33 clouds. Coordinate normalization was also measured "
+        "and is not enabled unconditionally because it helps some cases and slows others.",
+    ),
     "geo02": Family(
         r"geo02-\d{8}T\d{6}Z-[0-9a-f]{12,64}",
         "geometry",

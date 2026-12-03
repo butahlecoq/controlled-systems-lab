@@ -1,0 +1,31 @@
+{
+  "compiler": "c++ (GCC) 16.2.1 20260810",
+  "evidence_limits": [
+    "Kalev is approximate and emits no exact deletion certificates.",
+    "Canonicalization removes exact binary64 duplicates only; near-duplicates are not merged.",
+    "Timings are descriptive single-host observations.",
+    "The 2-D systems remain out of scope."
+  ],
+  "files_sha256": {
+    "source/include/csl/geometry/legacy_kalev_hull.hpp": "dc83b28e4bf42aac183224054f950eb9545f0d7b670479a6516891c672fd4fbe",
+    "source/include/csl/geometry/legacy_shorikov.hpp": "3869cf8d95e8ece929b57a8803e2edab4ba5ae3b136c7477aa60bdc2f0a1cea5",
+    "source/src/geometry/legacy_kalev_hull.cpp": "1fe90209231fdf17d2ac04546b8df04aeca7bad16f2cd151d1b52a4f2a1f7274",
+    "source/src/geometry/legacy_shorikov.cpp": "0cc2416b591bf270a3c4246e891fc6842c80994391a5f9b2ab72ae84751575dc"
+  },
+  "follow_up": "v2 canonicalization of the 16-state witness set",
+  "generated_utc": "2026-12-04T00:00:00Z",
+  "measurements": {
+    "16d": "input/reduce_csv.cpp over native-flexible-pitch-v1/16-state-projection-witnesses.csv stage 40; raw, deduplicated, range-normalized and perturbed variants.",
+    "buryatia": "CSL_HULL_REDUCER with the canonicalizing legacy_kalev_hull adapter; three repeats per method.",
+    "finite_v": "input/reduce_csv.cpp over the saved Slide 33 and Slide 50 V-point CSVs; deduplicated variant.",
+    "normalization": "per-stage per-coordinate min-max scaling of the same point clouds; one run per variant."
+  },
+  "milestone": 1,
+  "platform": "Linux-7.2.8-9-omarchy-x86_64-with-glibc2.44",
+  "report_id": "kalev-reachability-canonicalized-20261204-v1",
+  "schema": "csl.kalev-reachability.canonicalized.provenance/1",
+  "sdk_branch": "experiment/kalev-reachability-sdk",
+  "sdk_revision": "3c7f674b021deb237389ba220aae38626b33fd71",
+  "source_branch": "report/kalev-reachability-v2",
+  "source_commit": "d166cea0"
+}

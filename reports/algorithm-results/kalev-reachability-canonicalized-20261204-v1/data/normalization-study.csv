@@ -1,0 +1,12 @@
+dataset,stage,variant,points,kalev_ms
+16d-witnesses,40,dedup,762,670.8
+16d-witnesses,40,dedup+range,762,476.1
+16d-witnesses,40,raw+range,778,473.9
+8d-witnesses,40,dedup,368,44.8
+8d-witnesses,40,dedup+range,368,67.9
+12d-witnesses,40,dedup,578,211.6
+12d-witnesses,40,dedup+range,578,190.1
+slide33-literal,8,dedup,64,0.0831
+slide33-literal,8,dedup+range,64,0.2489
+slide50-literal,6,dedup,32768,60.4701
+slide50-literal,6,dedup+range,32768,62.9691

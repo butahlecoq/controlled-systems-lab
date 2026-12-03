@@ -38,6 +38,27 @@ its HTML, manifest, checksums, summary, provenance, three SVG figures and
 offline ZIP matched the saved bundle byte for byte after deployment, and the
 live archive links the route.
 
+### Milestone 1 follow-up — canonicalization
+
+The [canonicalization follow-up
+bundle](../../reports/algorithm-results/kalev-reachability-canonicalized-20261204-v1/)
+shows that the 16-state limit was caused by exact duplicate boundary witnesses,
+not by dimension. The 778 raw 16-state projection witnesses contain 762 unique
+points. The raw set still cycled at 4.92 million pivots after 60 s with the
+pivot limit removed; removing the 16 duplicates lets Kalev complete in 0.67 s
+with all 762 unique points retained, versus 5.17 s for sequential Shorikov.
+Slide 33 has the same pattern: stage 8 drops from 2,048 rows to 64 unique
+points, and Kalev falls from 1.12 ms to 0.083 ms while retaining the same 12
+vertices. Buryatia 4-D pays a small 6% scan overhead and keeps the same
+756-vertex hull and volume.
+
+Per-coordinate range normalization was also measured. It helps the 16-state and
+12-state witnesses, but slows the 8-state witnesses and the canonicalized
+Slide 33 clouds, so it is not enabled unconditionally. The recommended
+modification is exact duplicate canonicalization, with normalization as an
+optional fallback or explicit preconditioner. The follow-up retains the same
+approximate, single-host evidence limits as milestone 1.
+
 ## Native terminal-cost correction
 
 [Issue #980](https://github.com/butahlecoq/controlled-systems-lab/issues/980)

@@ -115,6 +115,14 @@ class LandingTests(unittest.TestCase):
         self.assertIn("matches sequential Shorikov", family.summary)
         self.assertIn("open reducer limit", family.summary)
 
+    def test_kalev_canonicalization_follow_up_has_a_bounded_description(self):
+        family = landing.FAMILIES[
+            landing.family_for("kalev-reachability-canonicalized-20261204-v1")
+        ]
+        self.assertEqual(family.group, "geometry")
+        self.assertIn("canonicalizing them resolves", family.summary)
+        self.assertIn("not enabled unconditionally", family.summary)
+
     def test_repeated_it17_dyadic_pilot_has_a_geometry_family_description(self):
         family = landing.FAMILIES[landing.family_for("exp02-it17-dyadic-interior-20261027-r1")]
         self.assertEqual(family.group, "geometry")

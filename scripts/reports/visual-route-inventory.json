@@ -1905,6 +1905,15 @@
       "disposition": "publication-validation-or-frozen-route"
     },
     {
+      "source": "scripts/reports/stage_kalev_reachability_v2.py",
+      "signal_count": 3,
+      "asset_name_literals": [
+        "16d-resolution.svg",
+        "dedup-impact.svg"
+      ],
+      "disposition": "publication-validation-or-frozen-route"
+    },
+    {
       "source": "scripts/reports/stage_mpc03.py",
       "signal_count": 9,
       "asset_name_literals": [
@@ -3995,6 +4004,17 @@
         "timing-comparison.svg"
       ],
       "index_sha256": "79067b9018af73864e0ce735ae0ecd1d094e279259eadc7455f9e3b2fe20efdc",
+      "disposition": "deferred: original frozen route-level readability review remains; companion availability is listed separately",
+      "follow_up_issue": 669
+    },
+    {
+      "route": "kalev-reachability-canonicalized-20261204-v1",
+      "source_bundle": "kalev-reachability-canonicalized-20261204-v1",
+      "assets": [
+        "16d-resolution.svg",
+        "dedup-impact.svg"
+      ],
+      "index_sha256": "5f3cdf2ae81a8a953720edee37c6c364e1190619bcf8ddad9f354082849c29da",
       "disposition": "deferred: original frozen route-level readability review remains; companion availability is listed separately",
       "follow_up_issue": 669
     },
